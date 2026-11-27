@@ -5,7 +5,2568 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>赛博文玩核桃摊</title>
 <style>
+:root{<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赛博文玩核桃摊</title>
+<style>
 :root{
+  --bg:#1a1410;
+  --panel:#2a2018;
+  --panel2:#332619;
+  --line:#4a3826;
+  --gold:#d4a94e;
+  --gold-dark:#8a6a2a;
+  --text:#e8dcc0;
+  --text-dim:#a89678;
+  --red:#c0392b;
+  --green:#4caf50;
+  --blue:#4a7fb5;
+  --wood:#6b4a2b;
+  --wood-light:#8a6238;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"ZCOOL KuaiLe","STKaiti","KaiTi","SimSun",monospace;
+  image-rendering:pixelated;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  min-height:100dvh;
+  padding:12px;
+  user-select:none;
+  -webkit-user-select:none;
+}
+#game{
+  width:100%;
+  max-width:760px;
+  height:96vh;
+  height:96dvh;
+  max-height:860px;
+  background:var(--panel);
+  border:4px solid var(--wood);
+  box-shadow:0 0 0 4px var(--line), inset 0 0 0 4px var(--wood-light), 0 20px 60px rgba(0,0,0,.7);
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+/* 顶部状态栏 */
+#topbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  background:linear-gradient(180deg,#3a2c1c,#2a2018);
+  border-bottom:4px solid var(--wood);
+  flex-wrap:wrap;
+}
+#topbar .title{
+  font-size:20px;
+  color:var(--gold);
+  text-shadow:2px 2px 0 #000;
+  letter-spacing:2px;
+  white-space:nowrap;
+}
+#topbar .stat{
+  background:var(--panel2);
+  border:2px solid var(--line);
+  padding:4px 10px;
+  font-size:15px;
+  border-radius:4px;
+  white-space:nowrap;
+}
+#topbar .stat b{color:var(--gold);}
+#topbar .coin b{color:#f7c948;}
+.spacer{flex:1;}
+/* 主区域 */
+#main{
+  flex:1;
+  display:flex;
+  position:relative;
+  min-height:0;
+}
+/* 主面板（原右侧面板，现作为主画面，占满） */
+#panel{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  background:var(--panel);
+  min-height:0;
+}
+#panel .tabs{
+  display:flex;
+  border-bottom:4px solid var(--wood);
+  background:#1e1710;
+}
+#panel .tab{
+  flex:1;
+  padding:10px 4px;
+  text-align:center;
+  cursor:pointer;
+  font-size:15px;
+  color:var(--text-dim);
+  border-right:2px solid var(--line);
+  transition:all .1s;
+}
+#panel .tab:last-child{border-right:none;}
+#panel .tab.on{
+  color:var(--gold);
+  background:var(--panel2);
+  box-shadow:inset 0 -3px 0 var(--gold);
+}
+#panel .tab .badge{
+  display:inline-block;
+  background:var(--red);
+  color:#fff;
+  font-size:11px;
+  padding:1px 5px;
+  border-radius:8px;
+  margin-left:3px;
+  vertical-align:top;
+}
+#panel .content{
+  flex:1;
+  overflow-y:auto;
+  padding:10px;
+  min-height:0;
+}
+#effect-banner{
+  margin:8px 10px 2px;
+  padding:8px 12px;
+  border:2px solid var(--gold);
+  border-radius:6px;
+  background:linear-gradient(135deg,#2a2118,#3a2d1e);
+  color:var(--text);
+  font-size:13px;
+  line-height:1.5;
+  box-shadow:0 0 8px rgba(255,200,100,.15);
+}
+#effect-banner b{color:var(--gold);}
+#panel .content::-webkit-scrollbar{width:8px;}
+#panel .content::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+/* 卡片 */
+.card{
+  background:var(--panel2);
+  border:2px solid var(--line);
+  border-radius:6px;
+  padding:8px 10px;
+  margin-bottom:8px;
+  cursor:pointer;
+  transition:all .08s;
+  position:relative;
+}
+.card:hover{border-color:var(--gold);transform:translateX(-2px);}
+.card .name{font-size:16px;color:#fff;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.card .name .q{font-size:11px;padding:1px 6px;border-radius:3px;border:1px solid;}
+.card .sub{font-size:12px;color:var(--text-dim);margin-top:3px;line-height:1.5;}
+.card .price{font-size:13px;color:var(--gold);margin-top:3px;}
+.q-sp{color:#ff4d4d;border-color:#ff4d4d;background:rgba(255,77,77,.2);}
+.q-s{color:#ff7b6b;border-color:#ff7b6b;background:rgba(255,123,107,.15);}
+.q-a{color:#ffa94d;border-color:#ffa94d;background:rgba(255,169,77,.15);}
+.q-b{color:#ffc94d;border-color:#ffc94d;background:rgba(255,201,77,.15);}
+.q-c{color:#d4e157;border-color:#d4e157;background:rgba(212,225,87,.15);}
+.q-d{color:#6bd4a8;border-color:#6bd4a8;background:rgba(107,212,168,.15);}
+.q-e{color:#8fd3ff;border-color:#8fd3ff;background:rgba(143,211,255,.15);}
+.q-em{color:#a8b3c0;border-color:#a8b3c0;background:rgba(168,179,192,.15);}
+/* 品质色块 */
+.qc-sp{color:#ff4d4d;}
+.qc-s{color:#ff7b6b;}
+.qc-a{color:#ffa94d;}
+.qc-b{color:#ffc94d;}
+.qc-c{color:#d4e157;}
+.qc-d{color:#6bd4a8;}
+.qc-e{color:#8fd3ff;}
+.qc-em{color:#a8b3c0;}
+/* 词条标签 */
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+.tag{
+  font-size:11px;
+  padding:1px 5px;
+  border-radius:3px;
+  background:#1e1710;
+  border:1px solid var(--line);
+  color:var(--text-dim);
+}
+.tag.flaw{color:#ff9d9d;border-color:#8a3a3a;}
+.tag.good{color:#9dffb0;border-color:#3a8a4a;}
+.tag.special{color:#ffd9a0;border-color:#8a6a2a;}
+/* 按钮 */
+.btn{
+  display:inline-block;
+  background:var(--wood);
+  color:#fff;
+  border:2px solid var(--wood-light);
+  border-bottom-color:#3a2715;
+  padding:6px 14px;
+  cursor:pointer;
+  font-size:14px;
+  border-radius:4px;
+  font-family:inherit;
+  transition:all .08s;
+  white-space:nowrap;
+}
+.btn:hover{background:var(--wood-light);transform:translateY(-1px);}
+.btn:active{transform:translateY(1px);}
+.btn.gold{background:var(--gold-dark);border-color:var(--gold);}
+.btn.gold:hover{background:var(--gold);color:#1a1408;}
+.btn.danger{background:#6b2020;border-color:#a04040;}
+.btn.danger:hover{background:#8a2a2a;}
+.btn.green{background:#2a5a30;border-color:#4caf50;}
+.btn.green:hover{background:#3a7040;}
+.btn.small{padding:3px 8px;font-size:12px;}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+/* 对话气泡 */
+#dialog-mask{
+  position:absolute;
+  inset:0;
+  z-index:18;
+  background:rgba(0,0,0,.4);
+}
+#dialog{
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:12px;
+  background:rgba(20,15,8,.95);
+  border:3px solid var(--wood-light);
+  border-radius:8px;
+  padding:14px 16px;
+  z-index:20;
+  box-shadow:0 8px 30px rgba(0,0,0,.6);
+}
+#dialog .speaker{color:var(--gold);font-size:16px;margin-bottom:6px;letter-spacing:1px;}
+#dialog .text{font-size:15px;line-height:1.7;color:var(--text);min-height:40px;}
+#dialog .text .highlight{color:var(--gold);}
+#dialog .text .red{color:#ff7b7b;}
+#dialog .text .green{color:#7bff9b;}
+#dialog .actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;}
+/* 砍价滑块 */
+#bargain{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:var(--panel);
+  border:4px solid var(--wood-light);
+  border-radius:10px;
+  padding:20px;
+  z-index:30;
+  width:420px;
+  max-width:92%;
+  box-shadow:0 20px 60px rgba(0,0,0,.8);
+  display:none;
+}
+#bargain.show{display:block;}
+#bargain h3{color:var(--gold);margin-bottom:10px;text-align:center;font-size:18px;}
+#bargain .info{font-size:13px;color:var(--text-dim);line-height:1.6;margin-bottom:8px;}
+#bargain .range-bar{
+  height:20px;
+  background:#1e1710;
+  border:2px solid var(--line);
+  border-radius:4px;
+  position:relative;
+  margin:16px 0;
+}
+#bargain .range-fill{
+  height:100%;
+  background:linear-gradient(90deg,#2a5a30,#4caf50);
+  transition:width .1s;
+}
+#bargain input[type=range]{width:100%;margin:8px 0;}
+#bargain .vals{display:flex;justify-content:space-between;font-size:13px;color:var(--gold);}
+#bargain .btn-row{justify-content:center;}
+/* 覆盖层 */
+#overlay{
+  position:absolute;inset:0;z-index:40;
+  background:rgba(0,0,0,.7);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:20px;
+}
+#overlay.hidden{display:none;}
+#overlay .big-title{
+  font-size:42px;color:var(--gold);
+  text-shadow:3px 3px 0 #000;
+  letter-spacing:6px;
+  text-align:center;
+}
+#overlay .sub-title{font-size:16px;color:var(--text-dim);letter-spacing:3px;}
+#overlay .panel-box{
+  background:var(--panel);
+  border:3px solid var(--wood-light);
+  border-radius:10px;
+  padding:20px 28px;
+  max-width:520px;
+  line-height:1.8;
+  font-size:15px;
+}
+#overlay .result-title{font-size:36px;letter-spacing:4px;}
+#overlay .result-title.win{color:var(--gold);}
+#overlay .result-title.lose{color:var(--red);}
+#overlay .disclaimer{
+  font-size:12px;color:var(--text-dim);
+  max-width:520px;text-align:center;line-height:1.7;
+  opacity:.75;
+}
+/* 提示 */
+#toast{
+  position:absolute;top:70px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,.9);border:2px solid var(--gold);
+  padding:8px 18px;border-radius:6px;z-index:35;
+  font-size:14px;color:var(--gold);display:none;
+  pointer-events:none;
+}
+/* 工具提示 */
+#tooltip{
+  position:absolute;z-index:50;
+  background:rgba(10,8,4,.96);border:1px solid var(--gold);
+  padding:8px 10px;border-radius:4px;font-size:12px;
+  line-height:1.6;max-width:260px;display:none;pointer-events:none;
+  color:var(--text);
+}
+.empty{
+  text-align:center;color:var(--text-dim);padding:30px 0;font-size:14px;line-height:2;
+}
+.empty .icon{font-size:36px;display:block;margin-bottom:8px;}
+.section-title{
+  font-size:13px;color:var(--gold);letter-spacing:2px;
+  border-bottom:2px solid var(--line);padding-bottom:4px;margin:10px 0 8px;
+}
+/* 行动栏 */
+#actionbar{
+  display:flex;
+  gap:10px;
+  padding:10px 12px;
+  background:linear-gradient(0deg,#3a2c1c,#2a2018);
+  border-top:4px solid var(--wood);
+  justify-content:center;
+  flex-wrap:wrap;
+}
+#actionbar .btn{flex:1;max-width:200px;font-size:16px;padding:10px 0;}
+/* 市场卡片 */
+.market-card{border-color:var(--line);}
+.market-card.sel{border-color:var(--green);box-shadow:0 0 0 2px rgba(76,175,80,.4);}
+.market-card.frozen{border-color:var(--blue);background:#24303a;}
+.market-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.market-hint{font-size:12px;color:var(--text-dim);}
+.market-buy-bar{position:sticky;bottom:0;background:var(--panel);padding:8px 0;border-top:2px solid var(--line);}
+.market-buy-bar .btn{width:100%;}
+/* 批发区 */
+.wholesale-box{
+  background:var(--panel2);
+  border:2px solid var(--line);
+  border-radius:6px;
+  padding:10px;
+  margin-top:6px;
+}
+.ws-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:8px;font-size:13px;color:var(--text);
+}
+.ws-row input[type=number]{
+  width:80px;background:#1e1710;border:2px solid var(--line);
+  color:var(--gold);padding:4px 8px;border-radius:4px;font-size:14px;
+  text-align:center;
+}
+.ws-stepper{display:flex;align-items:center;gap:6px;}
+.ws-btn{
+  width:28px;height:28px;border:2px solid var(--line);border-radius:4px;
+  background:#2a2118;color:var(--gold);font-size:16px;font-weight:bold;
+  cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.ws-btn:hover{background:#3a2d20;border-color:var(--gold);}
+.ws-btn:active{transform:translateY(1px);}
+/* 玩法说明弹窗 */
+#help-overlay{
+  position:absolute;inset:0;z-index:45;
+  background:rgba(0,0,0,.7);
+  display:none;
+  align-items:center;justify-content:center;
+}
+#help-overlay.show{display:flex;}
+#help-box{
+  background:var(--panel);
+  border:3px solid var(--wood-light);
+  border-radius:10px;
+  padding:20px 26px;
+  max-width:560px;
+  width:92%;
+  max-height:80vh;
+  overflow-y:auto;
+  line-height:1.8;
+  font-size:14px;
+}
+#help-box h3{color:var(--gold);text-align:center;margin-bottom:12px;font-size:20px;}
+#help-box .help-sec{color:var(--gold);margin:12px 0 4px;font-weight:bold;}
+#help-box .help-sec:first-child{margin-top:0;}
+#help-box::-webkit-scrollbar{width:8px;}
+#help-box::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+
+@media (max-width:820px){
+  #topbar .title{font-size:16px;}
+}
+/* 移动端适配 */
+@media (max-width:600px){
+  body{
+    padding:0;
+    align-items:stretch;
+    min-height:100dvh;
+  }
+  #game{
+    width:100%;
+    height:100dvh;
+    max-height:none;
+    border:none;
+    box-shadow:none;
+  }
+  #topbar{
+    gap:6px;
+    padding:6px 8px;
+  }
+  #topbar .title{font-size:15px;letter-spacing:1px;}
+  #topbar .stat{
+    font-size:12px;
+    padding:3px 7px;
+  }
+  #panel .tab{
+    font-size:13px;
+    padding:9px 2px;
+  }
+  #panel .content{
+    padding:8px;
+    -webkit-overflow-scrolling:touch;
+  }
+  #actionbar{
+    gap:6px;
+    padding:8px;
+  }
+  #actionbar .btn{
+    font-size:14px;
+    padding:9px 0;
+    max-width:none;
+  }
+  .market-buy-bar{
+    padding:6px 0;
+  }
+  .wholesale-box{
+    padding:8px;
+  }
+  .ws-row input[type=number]{
+    width:64px;
+  }
+}
+</style>
+</head>
+<body>
+<div id="game">
+  <div id="topbar">
+    <span class="title">赛博文玩核桃摊</span>
+    <span class="stat">📅 第 <b id="t-day">1</b> 天 / 7 天</span>
+    <span class="stat coin">💰 <b id="t-coin">0</b> 金币</span>
+    <span class="stat">🏠 今日房租 <b id="t-rent">0</b></span>
+    <span class="stat">⭐ 信誉 <b id="t-rep">100</b></span>
+    <span class="stat" id="t-effect" style="display:none"></span>
+    <span class="spacer"></span>
+    <span class="stat">进货 <b id="t-buy">0</b>/3</span>
+    <span class="stat">收购 <b id="t-sell">0</b>/<span id="t-sellmax">5</span></span>
+  </div>
+  <div id="main">
+    <div id="panel">
+      <div class="tabs">
+        <div class="tab on" data-tab="bag">🎒 背包</div>
+        <div class="tab" data-tab="shop">🏪 柜台</div>
+        <div class="tab" data-tab="market">🏬 市场</div>
+        <div class="tab" data-tab="tool">🛠️ 工具</div>
+        <div class="tab help-tab" data-tab="help">❓ 玩法</div>
+      </div>
+      <div class="content" id="tab-content"></div>
+      <div id="effect-banner" style="display:none"></div>
+    </div>
+  </div>
+  <div id="actionbar">
+    <button class="btn green" id="ab-sell">🏮 开摊</button>
+    <button class="btn gold" id="ab-stock">📦 进货</button>
+    <button class="btn danger" id="ab-endday">🌙 收摊结账</button>
+  </div>
+  <div id="dialog-mask" style="display:none;"></div>
+  <div id="dialog" style="display:none;">
+    <div class="speaker" id="d-speaker"></div>
+    <div class="text" id="d-text"></div>
+    <div class="actions" id="d-actions"></div>
+  </div>
+  <div id="bargain">
+    <h3>💬 砍价环节</h3>
+    <div class="info" id="b-info"></div>
+    <div class="range-bar"><div class="range-fill" id="b-fill" style="width:0%"></div></div>
+    <div class="vals"><span id="b-min">-60%</span><span id="b-cur">0%</span><span id="b-max">+60%</span></div>
+    <input type="range" id="b-slider" min="-60" max="60" value="0" step="1">
+    <div class="vals" id="b-chance" style="justify-content:center;margin:2px 0 6px;color:var(--text-dim)">成交成功率 <b style='color:var(--gold)'>—</b></div>
+    <div class="btn-row">
+      <button class="btn gold" id="b-confirm">报价</button>
+      <button class="btn" id="b-curprice">按当前价</button>
+      <button class="btn danger" id="b-pass">放弃砍价</button>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <div id="overlay">
+    <div class="big-title" id="ov-title">赛博文玩核桃摊</div>
+    <div class="sub-title">WALNUT MERCHANT · 七天生存经营</div>
+    <div class="panel-box" id="ov-body"></div>
+    <div id="ov-actions" class="btn-row"></div>
+    <div class="disclaimer" id="ov-disclaimer"></div>
+  </div>
+  <div id="help-overlay">
+    <div id="help-box">
+      <h3>❓ 玩法说明</h3>
+      <div id="help-content"></div>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn gold" id="help-close">知道了</button>
+      </div>
+    </div>
+  </div>
+  <div id="tooltip"></div>
+</div>
+<script>
+// ============================================================
+//  数据定义
+// ============================================================
+const VARIETIES = [
+  {name:"四座楼",       base:380, min:[36,34,36], max:[46,44,46]},
+  {name:"平谷四座楼",   base:400, min:[37,35,37], max:[47,45,47]},
+  {name:"磨盘",         base:300, min:[34,32,34], max:[44,42,44]},
+  {name:"满天星",       base:260, min:[33,31,33], max:[43,41,43]},
+  {name:"苹果园",       base:240, min:[32,30,32], max:[42,40,42]},
+  {name:"官帽",         base:280, min:[34,32,36], max:[46,43,48]},
+  {name:"麒麟纹官帽",   base:350, min:[36,34,38], max:[47,44,49]},
+  {name:"百花山官帽",   base:310, min:[35,33,37], max:[46,43,48]},
+  {name:"薄楞官帽",     base:270, min:[33,31,35], max:[44,42,46]},
+  {name:"大刺官帽",     base:290, min:[34,32,36], max:[45,43,47]},
+  {name:"公子帽",       base:270, min:[33,31,35], max:[45,42,47]},
+  {name:"崔凯公子帽",   base:260, min:[33,31,35], max:[44,42,46]},
+  {name:"盘山公子帽",   base:250, min:[32,30,34], max:[43,41,45]},
+  {name:"百里峡公子帽", base:240, min:[32,30,34], max:[43,41,45]},
+  {name:"杨家坪公子帽", base:245, min:[32,30,34], max:[43,41,45]},
+  {name:"虎头",         base:250, min:[35,33,35], max:[45,43,45]},
+  {name:"麦穗虎头",     base:230, min:[34,32,34], max:[44,42,44]},
+  {name:"盘龙虎头",     base:280, min:[35,33,35], max:[45,43,45]},
+  {name:"涿鹿虎头",     base:270, min:[34,32,35], max:[44,42,45]},
+  {name:"房山野生虎头", base:320, min:[35,33,35], max:[45,43,45]},
+  {name:"闷尖虎头",     base:260, min:[33,31,34], max:[43,41,44]},
+  {name:"南疆石",       base:320, min:[35,33,36], max:[46,44,48]},
+  {name:"白狮子",       base:290, min:[34,32,35], max:[45,43,46]},
+  {name:"闷尖狮子头",         base:360, min:[35,33,35], max:[45,43,45]},
+  {name:"矮桩狮子头",         base:340, min:[34,32,34], max:[44,42,44]},
+  {name:"高桩狮子头",         base:300, min:[35,33,37], max:[46,44,48]},
+  {name:"马蹄",         base:280, min:[33,31,35], max:[44,42,46]},
+  {name:"盘龙纹",       base:310, min:[34,32,35], max:[45,43,46]},
+  {name:"流星雨",       base:270, min:[33,31,34], max:[44,42,45]},
+  {name:"罗汉头",       base:260, min:[33,31,35], max:[44,42,46]},
+  {name:"水龙纹",       base:240, min:[32,30,34], max:[43,41,45]},
+  {name:"门墩",         base:220, min:[32,30,34], max:[42,40,44]},
+  {name:"鸡心",         base:200, min:[31,29,33], max:[41,39,43]},
+  {name:"桃心鸡心",     base:190, min:[30,28,32], max:[40,38,42]},
+  {name:"鸭嘴鸡心",     base:185, min:[30,28,32], max:[40,38,42]},
+  {name:"灯笼",         base:180, min:[30,28,32], max:[40,38,42]},
+  {name:"秋子",         base:160, min:[28,26,30], max:[38,36,40]},
+  {name:"铁核桃",       base:140, min:[27,25,29], max:[37,35,39]},
+  {name:"楸子",         base:150, min:[28,26,30], max:[38,36,40]},
+  {name:"蛤蟆头",       base:220, min:[32,30,33], max:[42,40,43]},
+  {name:"元宝",         base:210, min:[31,29,33], max:[41,39,43]},
+  {name:"鹰嘴",         base:190, min:[30,28,32], max:[40,38,42]},
+  {name:"通天塔",       base:200, min:[31,29,34], max:[41,39,44]},
+  {name:"蚂蚁纹",       base:170, min:[28,26,30], max:[38,36,40]},
+  {name:"绣花鞋",       base:175, min:[28,26,30], max:[38,36,40]},
+  {name:"子弹头",       base:155, min:[28,26,30], max:[38,36,40]},
+  {name:"枣核",         base:150, min:[27,25,29], max:[37,35,39]},
+  {name:"盘龙塔",       base:195, min:[30,28,32], max:[40,38,42]},
+  {name:"灯笼楸子",     base:160, min:[28,26,30], max:[38,36,40]},
+];
+
+// 词条定义：flaw 是否瑕疵，pct 价格增减百分比（正为涨价、负为降价，范围 -99%~+100%，不达 -100%），
+//           good 是否正面，desc 说明（悬停显示），repairable 是否可修
+const TAGS_DEF = {
+  "全品":     {flaw:false, pct: 80,  good:true,   desc:"无任何瑕疵的完美品相"},
+  "嫁接":     {flaw:false, pct:-15,  good:false,  desc:"嫁接培育，非老树原果"},
+  "原树":     {flaw:false, pct: 60,  good:true,   desc:"老树原果，血统纯正"},
+  "白茬":     {flaw:false, pct:-10,  good:false,  desc:"未打底的生果，需人工处理"},
+  "普通打底": {flaw:false, pct: 15,  good:true,   desc:"已做基础打底，品相提升"},
+  "精打底":   {flaw:false, pct: 50,  good:true,   desc:"精细打底，色泽包浆更佳"},
+  "微修":     {flaw:true,  pct: 20,  good:true,   desc:"轻微修复，瑕疵已妥善处理"},
+  "大修":     {flaw:true,  pct:-40,  good:false,  desc:"大幅修复，可能影响价值"},
+  "黄尖":     {flaw:true,  pct:-10,  good:false,  repairable:true, desc:"尖端发黄，可整修"},
+  "隐黄":     {flaw:true,  pct:-10,  good:false,  repairable:true, desc:"轻微隐黄，可整修"},
+  "磕尖":     {flaw:true,  pct:-15,  good:false,  repairable:true, desc:"尖端磕碰缺损，可整修"},
+  "打药":     {flaw:true,  pct:-40,  good:false,  repairable:false, desc:"打过药，皮色受影响，无法维修"},
+  "夹板":     {flaw:true,  pct:-35,  good:false,  repairable:false, desc:"被夹板定型，无法维修"},
+  "假货":     {flaw:true,  pct:-60,  good:false,  repairable:false, desc:"仿冒品，无法维修"},
+  "精对":     {flaw:false, pct: 70,  good:true,   desc:"配对极佳的一对"},
+  "普对":     {flaw:false, pct: 30,  good:true,   desc:"普通配对的一对"},
+  "单只":     {flaw:true,  pct:-30,  good:false,  repairable:false, desc:"由两个不成对的单子组成，明显的瑕疵款式"},
+  "异形":     {flaw:false, pct: 50,  good:true,   desc:"稀有异形，收藏价值高"},
+  "色差":     {flaw:true,  pct:-20,  good:false,  repairable:false, desc:"两核颜色不一致，无法维修"},
+  "高低脚":   {flaw:true,  pct:-20,  good:false,  repairable:false, desc:"两核脚部高低不一，无法维修"},
+  "高低肩":   {flaw:true,  pct:-20,  good:false,  repairable:false, desc:"两核肩部高低不一，无法维修"},
+  "差尺":     {flaw:true,  pct:-25,  good:false,  repairable:false, desc:"两核尺寸有差异，无法维修"},
+  "全家福":   {flaw:false, pct: 40,  good:true,   desc:"多核成套，肚边高完全一致"},
+};
+
+// 品质（S+ 至 E-，8档，基准价对数递减：S+ 4000起 → E- 10起）
+// 每个品质定义价格区间 [min, max]，最终定价 clamp 在此区间内，保证不为 0 或负数
+const QUALITY = [
+  {key:"sp", name:"S+", label:"S+", base:4000, min:3000, max:6500, maxTags:6, cls:"q-sp", qc:"qc-sp", color:"#ff4d4d"},
+  {key:"s",  name:"S",  label:"S",  base:1700, min:1200, max:2800, maxTags:6, cls:"q-s",  qc:"qc-s",  color:"#ff7b6b"},
+  {key:"a",  name:"A",  label:"A",  base:720,  min:500,  max:1200, maxTags:5, cls:"q-a",  qc:"qc-a",  color:"#ffa94d"},
+  {key:"b",  name:"B",  label:"B",  base:305,  min:200,  max:520,  maxTags:5, cls:"q-b",  qc:"qc-b",  color:"#ffc94d"},
+  {key:"c",  name:"C",  label:"C",  base:130,  min:80,   max:230,  maxTags:4, cls:"q-c",  qc:"qc-c",  color:"#d4e157"},
+  {key:"d",  name:"D",  label:"D",  base:55,   min:30,   max:100,  maxTags:4, cls:"q-d",  qc:"qc-d",  color:"#6bd4a8"},
+  {key:"e",  name:"E",  label:"E",  base:23,   min:12,   max:42,   maxTags:3, cls:"q-e",  qc:"qc-e",  color:"#8fd3ff"},
+  {key:"em", name:"E-", label:"E-", base:10,   min:5,    max:18,   maxTags:3, cls:"q-em", qc:"qc-em", color:"#a8b3c0"},
+];
+const Q_MAP = {};
+QUALITY.forEach(q=>Q_MAP[q.key]=q);
+
+// 品质随机权重（低品质更常见，高品质稀有）
+const QUALITY_WEIGHTS = [
+  ["sp", 3], ["s", 5], ["a", 8], ["b", 12], ["c", 17], ["d", 20], ["e", 20], ["em", 15],
+];
+function pickQuality(){
+  const total = QUALITY_WEIGHTS.reduce((s,p)=>s+p[1],0);
+  let r = Math.random()*total;
+  for(const [key,w] of QUALITY_WEIGHTS){
+    r -= w;
+    if(r <= 0) return key;
+  }
+  return "em";
+}
+// 品质排名：数值越大品质越高（E-=0 ... S+=7），用于比较、谎称、维修收费
+function qualityRank(qKey){ return QUALITY.length - 1 - QUALITY.findIndex(q=>q.key===qKey); }
+
+// 打底可替换的白茬
+const DA_DI = "普通打底";
+
+// 可整修的瑕疵词条（排除"修"本身和不可修的）
+const REPAIRABLE_TAGS = Object.keys(TAGS_DEF).filter(k =>
+  TAGS_DEF[k].repairable === true
+);
+// "修"类标签
+const REPAIR_TAGS = ["微修","大修"];
+// 假货单独出现的概率（假货标签不与其他词条组合）
+const FAKE_ALONE_CHANCE = 0.05;
+
+// ============================================================
+//  工具函数
+// ============================================================
+function rnd(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function rndF(min,max){return Math.random()*(max-min)+min;}
+function pick(arr){return arr[rnd(0,arr.length-1)];}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function fmt(n){return n.toLocaleString("zh-CN");}
+
+// 生成一个核桃
+function genWalnut(opts={}){
+  const variety = opts.variety || pick(VARIETIES);
+  const qKey = opts.quality || pickQuality();
+  const q = Q_MAP[qKey];
+  const tags = opts.tags || genTags(q);
+  const size = genSize(variety);
+  // 全家福：肚边高数值一致
+  if(tags.includes("全家福")){
+    const v = rnd(variety.min[0], variety.max[0]);
+    size.du = v; size.bian = v; size.gao = v;
+  }
+  const basePrice = calcPrice(variety, q, tags, size);
+  return {
+    id: ++uid,
+    variety: variety.name,
+    quality: qKey,
+    tags: tags,
+    size: size, // {du,bian,gao} 毫米
+    basePrice: basePrice,
+    price: basePrice, // 挂牌价
+    isFake: tags.includes("假货"),
+  };
+}
+let uid = 0;
+
+// 互斥分组定义：同一组内只能出现一个
+const EXCLUSIVE_GROUPS = [
+  ["普通打底","精打底"],       // 打底类
+  ["精对","普对"],             // 对子类
+  ["微修","大修"],             // 修类
+  ["嫁接","原树"],             // 来源类
+];
+
+// 生成词条（遵循互斥规则）
+function genTags(q){
+  // 假货只会单独出现：以一定概率整枚核桃只带「假货」一个标签
+  if(Math.random() < FAKE_ALONE_CHANCE){
+    return ["假货"];
+  }
+  const tags = new Set();
+  const max = q.maxTags;
+  // 1. 全品 vs 瑕疵 互斥
+  const rollQuanPin = Math.random() < 0.18;
+  const flawPool = Object.keys(TAGS_DEF).filter(k=>TAGS_DEF[k].flaw && !REPAIR_TAGS.includes(k) && k!=="假货");
+  if(rollQuanPin){
+    tags.add("全品");
+    const goodPool = Object.keys(TAGS_DEF).filter(k=>!TAGS_DEF[k].flaw && !["全品","白茬"].includes(k));
+    shuffle(goodPool).slice(0, rnd(0, Math.min(2, max-1))).forEach(t=>{ if(canAdd(tags,t)) tags.add(t); });
+  } else {
+    const flawCount = Math.random()<0.6 ? rnd(1,2) : 0;
+    shuffle(flawPool).slice(0, Math.min(flawCount, max)).forEach(t=>{ if(canAdd(tags,t)) tags.add(t); });
+    const neutralPool = Object.keys(TAGS_DEF).filter(k=>!TAGS_DEF[k].flaw && !["全品","白茬"].includes(k));
+    shuffle(neutralPool).slice(0, rnd(0,2)).forEach(t=>{ if(canAdd(tags,t)) tags.add(t); });
+  }
+  // 2. 白茬 vs 打底 互斥
+  if(tags.size < max && !tags.has("全品") && canAdd(tags,"白茬")){
+    const roll = Math.random();
+    if(roll < 0.35){
+      tags.add("白茬");
+    } else if(roll < 0.7){
+      const d = Math.random()<0.6 ? "普通打底":"精打底";
+      if(canAdd(tags,d)) tags.add(d);
+    }
+  }
+  return [...tags].slice(0, max);
+}
+
+// 检查能否添加该标签（互斥组约束 + 全品/白茬约束）
+function canAdd(set, tag){
+  const d = TAGS_DEF[tag];
+  if(!d) return false;
+  // 全品约束
+  if(set.has("全品") && d.flaw) return false;
+  if(tag==="全品" && [...set].some(t=>TAGS_DEF[t]&&TAGS_DEF[t].flaw)) return false;
+  // 白茬 vs 打底
+  if(tag==="白茬" && (set.has("普通打底")||set.has("精打底"))) return false;
+  if((tag==="普通打底"||tag==="精打底") && set.has("白茬")) return false;
+  // 互斥组
+  for(const g of EXCLUSIVE_GROUPS){
+    if(g.includes(tag) && g.some(x=>set.has(x))) return false;
+  }
+  return true;
+}
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=rnd(0,i);[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+// 生成三围
+function genSize(v){
+  return {
+    du:   rnd(v.min[0], v.max[0]),
+    bian: rnd(v.min[1], v.max[1]),
+    gao:  rnd(v.min[2], v.max[2]),
+  };
+}
+
+// 计算原价
+// 模型：基础价 = 品质基准价 × 品种系数 × 尺寸系数
+//       词条以百分比增减价格（最终价 = 基础价 × (1 + Σ标签pct%)），保证不为 0 或负数
+//       最终结果 clamp 到品质定义的价格区间 [min, max]
+const VARIETY_MAX_BASE = 380; // 用于品种系数归一化（四座楼）
+function calcPrice(variety, q, tags, size){
+  // 品种系数：0.37 ~ 1.0
+  const vf = variety.base / VARIETY_MAX_BASE;
+  let p = q.base * vf;
+  // 尺寸加成：越接近上限越贵
+  const sz = (size.du - variety.min[0]) / Math.max(1,(variety.max[0]-variety.min[0]));
+  p *= (0.9 + sz*0.4);
+  // 三围匹配度（对子）
+  const diff = Math.abs(size.du-size.bian)+Math.abs(size.bian-size.gao)+Math.abs(size.du-size.gao);
+  p *= (1 - diff*0.02);
+  // 词条百分比增减（各标签 pct 求和，范围 -99%~+100%）
+  let totalPct = 0;
+  tags.forEach(t=>{
+    const d = TAGS_DEF[t];
+    if(d) totalPct += d.pct;
+  });
+  // 最终价 = 基础价 × (1 + 总百分比)，保证 >0（最低取 1）
+  p *= (1 + totalPct/100);
+  p = Math.max(1, Math.round(p));
+  // clamp 到品质价格区间 [min, max]，确保不为 0 或负数
+  return clamp(p, q.min, q.max);
+}
+
+// 检查标签互斥合法性
+function validateTags(tags){
+  const s = new Set(tags);
+  if(s.has("全品") && tags.some(t=>TAGS_DEF[t] && TAGS_DEF[t].flaw)) return false;
+  if(s.has("白茬") && (s.has("普通打底")||s.has("精打底"))) return false;
+  return true;
+}
+
+// 添加标签并处理互斥
+function addTagExclusive(w, newTag){
+  const s = new Set(w.tags);
+  const d = TAGS_DEF[newTag];
+  if(!d) return;
+  // 全品互斥：加瑕疵前移除全品
+  if(d.flaw){ s.delete("全品"); }
+  if(newTag==="全品"){ [...s].forEach(t=>{ if(TAGS_DEF[t]&&TAGS_DEF[t].flaw) s.delete(t); }); }
+  // 白茬 vs 打底
+  if(newTag==="白茬"){ s.delete("普通打底"); s.delete("精打底"); }
+  if(newTag==="普通打底"||newTag==="精打底"){ s.delete("白茬"); }
+  // 互斥组：移除同组其他项
+  for(const g of EXCLUSIVE_GROUPS){
+    if(g.includes(newTag)){ g.forEach(x=>{ if(x!==newTag) s.delete(x); }); }
+  }
+  s.add(newTag);
+  w.tags = [...s];
+  // 重新计算价格
+  const v = VARIETIES.find(vv=>vv.name===w.variety);
+  const q = Q_MAP[w.quality];
+  w.basePrice = calcPrice(v,q,w.tags,w.size);
+  w.price = w.basePrice;
+}
+
+function walnutText(w){
+  const q = Q_MAP[w.quality];
+  return `${q.label} ${w.variety} ${w.size.du}/${w.size.bian}/${w.size.gao}mm`;
+}
+
+// 生成词条悬停提示（含增减数值）
+function tagTip(t){
+  const d = TAGS_DEF[t];
+  if(!d) return "";
+  const pct = d.pct;
+  const pctTxt = pct >= 0 ? `价格 <span style='color:var(--green)'>+${pct}%</span>` : `价格 <span style='color:var(--red)'>${pct}%</span>`;
+  return `${t}：${d.desc}<br>${pctTxt}`;
+}
+
+// ============================================================
+//  NPC 库
+// ============================================================
+const NPC_BASE = [
+  {name:"老王", type:"friend", bias:0.9,  honesty:0.9},
+  {name:"老李", type:"buyer",  bias:0.85, honesty:0.7},
+  {name:"张姐", type:"buyer",  bias:0.8,  honesty:0.6},
+  {name:"赵大爷",type:"buyer",  bias:0.75, honesty:0.5},
+  {name:"小刘", type:"buyer",  bias:0.7,  honesty:0.4},
+  {name:"马哥", type:"buyer",  bias:0.95, honesty:0.85},
+  {name:"陈老板",type:"seller", bias:1.1,  honesty:0.5},
+  {name:"孙摊主",type:"seller", bias:1.05, honesty:0.6},
+  {name:"周掌柜",type:"seller", bias:1.0,  honesty:0.5},
+  {name:"吴老", type:"seller", bias:1.2,  honesty:0.8},
+  {name:"郑哥", type:"buyer",  bias:0.65, honesty:0.35},
+  {name:"何老板",type:"seller", bias:1.15, honesty:0.4},
+];
+
+// ============================================================
+//  全局游戏状态
+// ============================================================
+const G = {
+  day: 1,
+  coin: 0,
+  bag: [],        // 背包核桃
+  shop: [],       // 柜台上架的核桃（上架后从背包移除）
+  rent: 0,        // 今日房租
+  rentBase: 0,    // 房租基数
+  buyCount: 0,    // 今日进货次数
+  sellCount: 0,   // 今日收购次数
+  opened: false,  // 今日是否已开摊（开摊后当天不能再上架）
+  reputation: 100, // 信誉值
+  bagCap: 3,      // 背包最大格数（基础3，可购买扩展）
+  shopCap: 3,     // 柜台最大格数（基础3，可购买扩展）
+  globalEffect: null, // 全局效果（第二天确定一次，维持整局唯一不变）
+  laowangDone: false,
+  phase: "idle",  // idle / dialog / bargain / end
+  gameOver: false,
+  result: null,   // win / lose
+  logs: [],
+  dailyRent: [0],
+  tools: {        // 工具与耐久
+    wireBrush:   {name:"基础整修工具", icon:"🧹", dur: 20, maxDur: 20, desc:"清理青皮、泥垢（整修时消耗）"},
+    nanoBrush:   {name:"基础打底工具", icon:"🪥", dur: 20, maxDur: 20, desc:"打底用（普通打底时消耗）"},
+    sandBlaster: {name:"电动喷砂打底工具", icon:"⚙️", dur: -1, maxDur: -1, desc:"打底直接变精打底（不消耗），未购买", owned:false},
+  },
+  market: {       // 市场
+    slots: [],    // 市场对子列表
+    frozen: new Set(), // 冻结的对子id
+    refreshed: 0, // 本轮已刷新次数（展示用）
+  },
+};
+
+// 工具价格（市场购买）
+const TOOL_PRICE = {
+  wireBrush: 80,
+  nanoBrush: 100,
+  sandBlaster: 600,
+};
+
+// 市场相关常量
+const MARKET_SLOT_COUNT = 10; // 每次10个对子
+const MARKET_FREEZE_COST = 10; // 冻结费用
+const MARKET_REFRESH_COST = 20; // 刷新费用
+const MARKET_BUY_COUNT = 1;    // 每次点击购买算一次进货
+// 格数扩展（工具下购买）
+const BAG_CAP_BASE = 3;        // 背包基础格数
+const SHOP_CAP_BASE = 3;       // 柜台基础格数
+const BAG_CAP_COST = 50;       // 背包每扩展1格价格
+const SHOP_CAP_COST = 100;     // 柜台每扩展1格价格
+// 信誉系统
+const REPUTATION_DEFAULT = 100; // 初始信誉值
+const REPUTATION_LIE_COST = 20; // 每次谎称失败扣除信誉
+// 锻造系统：费用按品质 rank 递增，成功率按品质 rank 递减
+const FORGE_BASE_COST = 50;      // 锻造基础费用（E-）
+const FORGE_COST_STEP = 60;      // 每高一级品质 +费用
+const FORGE_BASE_RATE = 0.95;    // 锻造基础成功率（E-）
+const FORGE_RATE_STEP = 0.08;    // 每高一级品质 -成功率
+// 批发相关（通货/尾货固定价批发，3对起，不可指定品种标签，不占10对随机对子数）
+const WHOLESALE_MIN = 3;       // 批发起批对数
+const WHOLESALE_PRICE = { "b": 20, "em": 10 }; // 通货20金币/对、尾货10金币/对
+const WHOLESALE_VALUE_MULTIPLIER = 8; // 批发货品最终价值上限：进货价 × 8
+const WHOLESALE_REROLL_MAX = 20;       // 超限时最多重新生成次数
+
+// ============================================================
+//  全局效果（第二天开始时随机确定一个，维持整局唯一不变）
+// ============================================================
+// 效果类型：sellBoost(成交金额加成) / lieBoost(谎称成功率) / buyDiscount(进货价降低)
+//           noWholesaleMin(批发起批取消) / freeSlots(免费格数) / harvestDown(收成不好,负面)
+//           forgeBoost(锻造概率上升)
+function rollDayEffect(){
+  const effects = [
+    {type:"sellBoost",     name:"行情不错", icon:"📈", desc:null, value:null, make(){
+      const pct = rnd(1,5); // 1~5%
+      return {desc:`最终成交金额 +${pct}%`, value:pct/100};
+    }},
+    {type:"lieBoost",      name:"嘴皮子利索", icon:"🗣️", desc:null, value:null, make(){
+      const pct = 3 + rnd(0,7); // 3~10%
+      return {desc:`谎称成功率 +${pct}%`, value:pct/100};
+    }},
+    {type:"buyDiscount",   name:"供货充足", icon:"📦", desc:null, value:null, make(){
+      const pct = 3 + rnd(0,3); // 3~6%
+      return {desc:`市场进货成交价 -${pct}%`, value:pct/100};
+    }},
+    {type:"noWholesaleMin", name:"批发大甩卖", icon:"🏷️", desc:"批发起批限制取消（1 对即可起批）", value:0, make(){
+      return {desc:"批发起批限制取消（1 对即可起批）", value:0};
+    }},
+    {type:"freeSlots",     name:"摊位扩张", icon:"📐", desc:null, value:null, make(){
+      const b = rnd(1,4), s = rnd(1,4);
+      return {desc:`免费获得背包 +${b} 格、柜台 +${s} 格`, value:{bag:b, shop:s}};
+    }},
+    {type:"harvestDown",   name:"收成不好", icon:"🌧️", desc:null, value:null, make(){
+      const pct = 5 + rnd(0,5); // 5~10%
+      return {desc:`进货价总体 +${pct}%，且最终成交金额 -5%`, value:{buyUp:pct/100, sellDown:0.05}};
+    }},
+    {type:"forgeBoost",    name:"口才不错", icon:"🔥", desc:"锻造成功率 +5%", value:0.05, make(){
+      return {desc:`锻造成功率 +5%`, value:0.05};
+    }},
+  ];
+  const e = effects[Math.floor(Math.random()*effects.length)];
+  const made = e.make();
+  return {type:e.type, name:e.name, icon:e.icon, desc:made.desc, value:made.value};
+}
+
+function currentRent(){
+  // 从0逐日递增（匹配 S+~E- 品质价格体系）
+  return 30 + G.day * 40;
+}
+
+// 应用今日全局效果到"最终成交金额"（卖出）
+function applySellPrice(price){
+  let p = price;
+  const e = G.globalEffect;
+  if(!e) return Math.round(p);
+  if(e.type === "sellBoost"){
+    p = p * (1 + e.value); // +1%~5%
+  } else if(e.type === "harvestDown"){
+    p = p * (1 - e.value.sellDown); // -5%
+  }
+  return Math.max(1, Math.round(p));
+}
+
+// 应用今日全局效果到"市场进货成交价"（买入，降低或提高）
+function applyBuyPrice(price){
+  let p = price;
+  const e = G.globalEffect;
+  if(!e) return Math.round(p);
+  if(e.type === "buyDiscount"){
+    p = p * (1 - e.value); // -3%~6%
+  } else if(e.type === "harvestDown"){
+    p = p * (1 + e.value.buyUp); // +5%~10%
+  }
+  return Math.max(1, Math.round(p));
+}
+
+// 谎称被识破的概率（基础 1-honesty，加上信誉惩罚：信誉越低越容易被识破）
+// 信誉每低于100的1点，失败几率+1%
+function lieDetectChance(buyerHonesty){
+  const base = Math.max(0, (1 - buyerHonesty) * 0.8);
+  const penalty = (100 - G.reputation) / 100; // 信誉100→0%，信誉0→100%
+  let chance = Math.min(0.95, base + penalty);
+  // 今日全局效果：谎称成功率 +3%~10%（即降低识破概率）
+  if(G.globalEffect && G.globalEffect.type === "lieBoost"){
+    chance = Math.max(0, chance - G.globalEffect.value);
+  }
+  return chance;
+}
+
+// ============================================================
+//  对话 / 流程引擎
+// ============================================================
+let dialogQueue = [];
+let dialogCallback = null;
+
+function showDialog(speaker, text, actions){
+  const d = document.getElementById("dialog");
+  d.style.display = "block";
+  document.getElementById("dialog-mask").style.display = "block";
+  document.getElementById("d-speaker").textContent = speaker;
+  document.getElementById("d-text").innerHTML = text;
+  const actDiv = document.getElementById("d-actions");
+  actDiv.innerHTML = "";
+  if(actions){
+    actions.forEach(a=>{
+      const b = document.createElement("button");
+      b.className = "btn " + (a.cls||"gold");
+      b.textContent = a.label;
+      b.onclick = ()=>{
+        closeDialog();
+        if(a.cb) a.cb();
+      };
+      actDiv.appendChild(b);
+    });
+  } else {
+    // 点击任意处继续
+    d.onclick = ()=>{ closeDialog(); };
+  }
+}
+function closeDialog(){
+  const d = document.getElementById("dialog");
+  d.style.display = "none";
+  document.getElementById("dialog-mask").style.display = "none";
+  d.onclick = null;
+  if(dialogCallback){ const cb=dialogCallback; dialogCallback=null; cb(); }
+}
+
+// 依次对话
+function dialogSequence(arr, done){
+  if(arr.length===0){ if(done)done(); return; }
+  const item = arr.shift();
+  showDialog(item.speaker, item.text, item.actions || (arr.length>0 ? [{label:"继续", cb:()=>dialogSequence(arr,done)}] : [{label:"好的", cb:()=>{ if(done)done(); }}]));
+}
+
+// toast
+let toastTimer=null;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.style.display="none"; }, 2200);
+  // 点击即可立即消失
+  t.onclick = ()=>{ clearTimeout(toastTimer); t.style.display="none"; };
+}
+
+// ============================================================
+//  砍价系统（轮次制：NPC先报价，玩家回价，随时可能谈崩）
+// ============================================================
+let bargainCtx = null;
+
+// 启动砍价
+// ctx: {
+//   info: 初始说明html
+//   basePrice: 基准价
+//   minPct: 滑块最小百分比（相对基准价，可为负）
+//   maxPct: 滑块最大百分比
+//   mySide: "buy"(我买) | "sell"(我卖)
+//   npcName, npcHonesty, npcBias,
+//   onResult: (result) => {deal, price, rounds}
+//   onCancel: () => {}
+// }
+function startBargain(ctx){
+  bargainCtx = {
+    ...ctx,
+    round: 1,
+    maxRounds: ctx.lieGap > 0 ? 1 : rnd(1,5), // 谎称成功：只保留一轮砍价机会
+    npcPrice: npcFirstOffer(ctx),
+  };
+  document.getElementById("bargain").classList.add("show");
+  document.getElementById("dialog-mask").style.display = "block";
+  document.getElementById("b-slider").min = ctx.minPct;
+  document.getElementById("b-slider").max = ctx.maxPct;
+  document.getElementById("b-slider").value = 0;
+  document.getElementById("b-min").textContent = ctx.minPct + "%";
+  document.getElementById("b-max").textContent = ctx.maxPct + "%";
+  renderBargainUI();
+  document.getElementById("b-confirm").onclick = ()=>bargainConfirm();
+  document.getElementById("b-curprice").onclick = ()=>{
+    // 按当前价（0% 调整）直接报价
+    document.getElementById("b-slider").value = 0;
+    updateBargainFill(0);
+    bargainConfirm();
+  };
+  document.getElementById("b-pass").onclick = ()=>bargainPass();
+  document.getElementById("b-slider").oninput = function(){
+    const v = parseInt(this.value);
+    updateBargainFill(v);
+  };
+}
+
+// NPC 首轮报价
+function npcFirstOffer(ctx){
+  if(ctx.mySide==="sell"){
+    // 我卖，NPC是买家：NPC先出价（通常低于挂牌价）
+    return Math.max(1, Math.round(ctx.basePrice * (1 + rndF(-0.5, -0.05))));
+  } else {
+    // 我买，NPC是卖家：NPC先要价（通常高于进价）
+    return Math.max(1, Math.round(ctx.basePrice * (1 + rndF(0.05, 0.5))));
+  }
+}
+
+function updateBargainFill(v){
+  const min = parseInt(document.getElementById("b-slider").min);
+  const max = parseInt(document.getElementById("b-slider").max);
+  const fill = (v-min)/(max-min)*100;
+  document.getElementById("b-fill").style.width = fill+"%";
+  // 显示百分比 + 实际报价金额
+  const ctx = bargainCtx;
+  const price = ctx ? Math.max(1, Math.round(ctx.basePrice * (1 + v/100))) : 0;
+  document.getElementById("b-cur").textContent = (v>0?"+":"")+v+"%  ("+fmt(price)+" 金币)";
+  document.getElementById("b-cur").style.color = v>=0 ? "var(--gold)":"#ff7b7b";
+  // 实时显示成交概率
+  const chanceEl = document.getElementById("b-chance");
+  if(ctx && chanceEl){
+    const ch = bargainAcceptChance(ctx, price);
+    chanceEl.innerHTML = `成交成功率 <b style='color:${ch>=0.7?"var(--green)":ch>=0.4?"var(--gold)":"var(--red)"}'>${Math.round(ch*100)}%</b>`;
+  }
+}
+
+// 计算当前报价的成交概率（不含谈崩判定，仅看价格接受度）
+function bargainAcceptChance(ctx, myPrice){
+  const gap = Math.abs(myPrice - ctx.npcPrice) / Math.max(1, ctx.npcPrice);
+  const favorable = ctx.mySide==="sell" ? myPrice <= ctx.npcPrice : myPrice >= ctx.npcPrice;
+  const baseAccept = favorable ? 0.85 : Math.max(0.05, 0.7 - gap);
+  let acceptChance = Math.min(0.95, baseAccept * ctx.npcHonesty + 0.1);
+  // 出售方向：降价（低于基准价）直接增加成交率，降价越多越容易成交
+  if(ctx.mySide==="sell"){
+    const discount = (ctx.basePrice - myPrice) / Math.max(1, ctx.basePrice); // 相对基准价的降幅（>0 表示降价）
+    if(discount > 0){
+      acceptChance = Math.min(0.95, acceptChance + discount * 0.5);
+    }
+  }
+  // 谎称：品质差距越大，基础失败率越高（每差 1 级 -6% 成交率）
+  if(ctx.lieGap && ctx.lieGap > 0){
+    acceptChance = Math.max(0.08, acceptChance - ctx.lieGap * 0.06);
+  }
+  return acceptChance;
+}
+
+function renderBargainUI(){
+  const ctx = bargainCtx;
+  document.getElementById("b-slider").value = 0;
+  updateBargainFill(0);
+  const side = ctx.mySide==="sell" ? "收购" : "进货";
+  document.getElementById("b-info").innerHTML = `
+    <b style='color:var(--gold)'>第 ${ctx.round}/${ctx.maxRounds} 轮 · ${side}</b><br>
+    基准价 <b class='highlight'>${fmt(ctx.basePrice)}</b> 金币<br>
+    ${ctx.npcName} 报价 <b class='highlight'>${fmt(ctx.npcPrice)}</b> 金币<br>
+    <span style='color:var(--text-dim)'>${ctx.mySide==="sell" ? (ctx.minPct < 0 ? "拖动滑块给出你的要价（降价可提高成交率，抬价收益更高）" : "谎称成功：只能按基准价或抬价报价，不能降价") : "拖动滑块给出你的出价（可压价）"}，下方实时显示你的报价金额与成交成功率</span>
+  `;
+}
+
+function bargainConfirm(){
+  const v = parseInt(document.getElementById("b-slider").value);
+  const ctx = bargainCtx;
+  const myPrice = Math.max(1, Math.round(ctx.basePrice * (1 + v/100)));
+
+  // 成交概率（价格接受度）
+  const acceptChance = bargainAcceptChance(ctx, myPrice);
+
+  // 谈崩概率（随轮次增加）
+  const failChance = 0.1 + ctx.round * 0.06;
+
+  const roll = Math.random();
+  if(roll < failChance){
+    // 谈崩
+    bargainCtx = null;
+    endBargainUI();
+    bargainFailDialog(ctx, myPrice);
+    return;
+  }
+
+  const deal = Math.random() < acceptChance;
+  // 最后一轮必成交：仅限正常多轮砍价（避免无限僵持）；谎称成功为单轮，严格按成交概率判定，不"必成交"
+  const forceDeal = (ctx.lieGap <= 0) && (ctx.round >= ctx.maxRounds);
+  if(deal || forceDeal){
+    // 成交
+    const finalPrice = myPrice;
+    bargainCtx = null;
+    endBargainUI();
+    ctx.onResult({deal:true, price:finalPrice, rounds:ctx.round});
+    return;
+  }
+  // 谎称成功：单轮未成交，直接结束砍价（无下一轮）
+  if(ctx.lieGap > 0){
+    bargainCtx = null;
+    endBargainUI();
+    ctx.onResult({deal:false, price:myPrice, rounds:ctx.round});
+    return;
+  }
+  // 未谈拢，NPC 调整报价，进入下一轮（向玩家报价靠拢）
+  ctx.round++;
+  const toward = (ctx.npcPrice + myPrice) / 2;
+  ctx.npcPrice = Math.max(1, Math.round(toward));
+  renderBargainUI();
+}
+
+function bargainPass(){
+  const ctx = bargainCtx;
+  bargainCtx = null;
+  endBargainUI();
+  if(ctx.onCancel) ctx.onCancel();
+}
+
+function endBargainUI(){
+  document.getElementById("bargain").classList.remove("show");
+  document.getElementById("dialog-mask").style.display = "none";
+}
+
+function bargainFailDialog(ctx, myPrice){
+  // 谈崩：弹出对话
+  const lines = [
+    {speaker:ctx.npcName, text:`${fmt(myPrice)}？这个价${ctx.mySide==="sell"?"我买不起":"你逗我呢"}，算了，${ctx.mySide==="sell"?"我":"你"}走了。`},
+  ];
+  dialogSequence(lines, ()=>{
+    if(ctx.onResult) ctx.onResult({deal:false, price:0, rounds:ctx.round});
+  });
+}
+
+// ============================================================
+//  老王赠礼（第一天必触发）
+// ============================================================
+function triggerLaoWang(){
+  const gifts = [];
+  for(let i=0;i<3;i++){
+    gifts.push(genWalnut({quality:"d"})); // 老王送的尾货（D 档）
+  }
+  gifts.forEach(w=>G.bag.push(w));
+  const names = gifts.map(w=>walnutText(w)).join("、");
+  dialogSequence([
+    {speaker:"老王", text:"哟，新来的吧？这条街玩核桃的没我不认识的。这几对<b class=\"highlight\">尾货</b>压手里占地方，送你了当见面礼——不值钱，但修一修、打打底没准能翻身。记住了，<b class='red'>每天房租水电可是要涨的</b>。"},
+  ], ()=>{
+    G.laowangDone = true;
+    toast(`获得 3 个尾货核桃（${names}）`);
+    renderAll();
+    startDayPhase();
+  });
+}
+
+// ============================================================
+//  每日流程
+// ============================================================
+function startDay(){
+  G.rent = currentRent();
+  G.buyCount = 0;
+  G.sellCount = 0;
+  G.opened = false;
+  // 全局效果：仅在第二天开始时确定一次，维持整局唯一不变
+  if(G.day === 2 && !G.globalEffect){
+    G.globalEffect = rollDayEffect();
+    // 免费格数效果立即生效（且整局有效）
+    if(G.globalEffect.type === "freeSlots"){
+      G.bagCap += G.globalEffect.value.bag;
+      G.shopCap += G.globalEffect.value.shop;
+    }
+  }
+  initMarket(); // 每天刷新市场
+  updateTopbar();
+  renderAll();
+  // 开场
+  if(G.day===1 && !G.laowangDone){
+    dialogSequence([
+      {speaker:"旁白", text:"你重生在一条文玩老街，口袋里只有 <b class='highlight'>0 金币</b>，手里攥着一块刚盘下来的核桃摊。七天，房租水电一天比一天贵，活下来，或者滚蛋。"},
+    ], ()=>{
+      triggerLaoWang();
+    });
+  } else {
+    startDayPhase();
+  }
+}
+function startDayPhase(){
+  if(G.gameOver) return;
+  G.phase = "idle";
+  if(G.globalEffect){
+    const e = G.globalEffect;
+    toast(`第 ${G.day} 天开始！今日房租 ${fmt(G.rent)} 金币 · ${e.icon} ${e.name}：${e.desc}`);
+  } else {
+    toast(`第 ${G.day} 天开始！今日房租 ${fmt(G.rent)} 金币`);
+  }
+  renderAll();
+}
+
+// 结束当天：结算房租
+function endDay(){
+  if(G.gameOver) return;
+  if(G.coin < G.rent){
+    // 失败
+    gameLose(`第 ${G.day} 天，你口袋里只有 ${fmt(G.coin)} 金币，凑不齐 ${fmt(G.rent)} 的房租水电。房东把你连人带核桃撵出了门。`);
+    return;
+  }
+  G.coin -= G.rent;
+  toast(`支付房租水电 ${fmt(G.rent)} 金币`);
+  if(G.day >= 7){
+    gameWin();
+    return;
+  }
+  G.day++;
+  updateTopbar();
+  dialogSequence([
+    {speaker:"旁白", text:`一夜过去，房东来收了 <b class='highlight'>${fmt(G.rent)} 金币</b>。你咬咬牙，开始了第 <b class='highlight'>${G.day}</b> 天。`},
+  ], ()=>{
+    startDay();
+  });
+}
+
+function gameWin(){
+  G.gameOver = true; G.result="win";
+  showOverlay("🏆 恭喜通关", "win", `<p>七天，你从一个身无分文的摊主，熬成了这条街上小有名气的核桃商。</p><p>累计结余 <b style='color:var(--gold)'>${fmt(G.coin)}</b> 金币。</p><p>那对四座楼，终究被你盘出了包浆。</p>`, [
+    {label:"再来一局", cb:resetGame},
+  ]);
+}
+function gameLose(msg){
+  G.gameOver = true; G.result="lose";
+  showOverlay("💀 生意失败", "lose", `<p>${msg}</p><p>最后结余 <b style='color:var(--red)'>${fmt(G.coin)}</b> 金币。</p>`, [
+    {label:"再来一局", cb:resetGame},
+  ]);
+}
+function showOverlay(title, type, bodyHtml, actions){
+  const o = document.getElementById("overlay");
+  o.classList.remove("hidden");
+  document.getElementById("ov-title").textContent = title;
+  document.getElementById("ov-title").className = "big-title result-title "+(type==="win"?"win":"lose");
+  document.getElementById("ov-body").innerHTML = bodyHtml;
+  const a = document.getElementById("ov-actions");
+  a.innerHTML = "";
+  actions.forEach(ac=>{
+    const b = document.createElement("button");
+    b.className = "btn "+(ac.cls||"gold");
+    b.textContent = ac.label;
+    b.onclick = ac.cb;
+    a.appendChild(b);
+  });
+}
+function hideOverlay(){
+  document.getElementById("overlay").classList.add("hidden");
+}
+
+function resetGame(){
+  uid = 0;
+  Object.assign(G, {
+    day:1, coin:0, bag:[], shop:[], rent:0, buyCount:0, sellCount:0, opened:false,
+    reputation: REPUTATION_DEFAULT, bagCap: BAG_CAP_BASE, shopCap: SHOP_CAP_BASE,
+    globalEffect: null, laowangDone:false, phase:"idle", gameOver:false, result:null,
+  });
+  // 重置工具
+  G.tools.wireBrush.dur = G.tools.wireBrush.maxDur;
+  G.tools.nanoBrush.dur = G.tools.nanoBrush.maxDur;
+  G.tools.sandBlaster.owned = false;
+  hideOverlay();
+  startDay();
+}
+
+// ============================================================
+//  市场系统（独立 tab，每次10个对子，冻结/刷新/多选购买）
+// ============================================================
+function initMarket(){
+  G.market.slots = [];
+  G.market.frozen = new Set();
+  G.market.refreshed = 0;
+  for(let i=0;i<MARKET_SLOT_COUNT;i++){
+    G.market.slots.push(genWalnut());
+  }
+}
+
+// 刷新市场（冻结的对子保留不被刷新，其余重新生成；刷新后取消冻结状态）
+function refreshMarket(){
+  if(G.coin < MARKET_REFRESH_COST){
+    toast(`金币不足，刷新需要 ${MARKET_REFRESH_COST} 金币`);
+    return;
+  }
+  G.coin -= MARKET_REFRESH_COST;
+  // 冻结的对子保留（不被刷新），其余重新生成
+  const frozenItems = G.market.slots.filter(w=>G.market.frozen.has(w.id));
+  const newSlots = [];
+  // 先放入冻结的对子（保持原顺序）
+  frozenItems.forEach(w=>newSlots.push(w));
+  // 其余位置补足到10个新对子
+  while(newSlots.length < MARKET_SLOT_COUNT){
+    newSlots.push(genWalnut());
+  }
+  G.market.slots = newSlots;
+  // 刷新后取消冻结状态
+  G.market.frozen = new Set();
+  G.market.refreshed++;
+  toast(`刷新成功！花费 ${MARKET_REFRESH_COST} 金币`);
+  renderAll();
+}
+
+// 冻结/解冻某个对子
+function toggleFreeze(w){
+  if(G.market.frozen.has(w.id)){
+    G.market.frozen.delete(w.id);
+    toast(`已取消冻结：${walnutText(w)}`);
+  } else {
+    if(G.coin < MARKET_FREEZE_COST){
+      toast(`金币不足，冻结需要 ${MARKET_FREEZE_COST} 金币`);
+      return;
+    }
+    G.coin -= MARKET_FREEZE_COST;
+    G.market.frozen.add(w.id);
+    toast(`已冻结（刷新不会消失）：${walnutText(w)}`);
+  }
+  renderAll();
+}
+
+// 选中/取消选中（多选）
+let marketSelected = new Set();
+function toggleSelect(w){
+  if(marketSelected.has(w.id)){
+    marketSelected.delete(w.id);
+  } else {
+    marketSelected.add(w.id);
+  }
+  renderMarket(document.getElementById("tab-content"));
+}
+
+// 购买选中的对子（每次点击算一次进货，走砍价）
+function buySelectedMarket(){
+  if(G.gameOver) return;
+  if(G.buyCount >= 3){
+    toast("今日进货次数已用完（3/3）");
+    return;
+  }
+  if(marketSelected.size===0){
+    toast("请先选中要购买的对子");
+    return;
+  }
+  const selected = G.market.slots.filter(w=>marketSelected.has(w.id));
+  if(selected.length===0){
+    toast("选中的对子已不存在");
+    marketSelected.clear();
+    renderAll();
+    return;
+  }
+  // 前置校验：选中的对子数量是否超过背包空位
+  const bagFree = G.bagCap - G.bag.length; // 背包剩余空位
+  if(selected.length > bagFree){
+    toast(`选中货物超过背包承载极限！背包剩余 ${bagFree} 个空位，你选了 ${selected.length} 对，请到「工具」栏目购买背包格数或减少选择。`);
+    return;
+  }
+  // 进入砍价：整体打包（进货，NPC先报价，±60%）
+  const totalBase = selected.reduce((s,w)=>s+w.basePrice,0);
+  const seller = pick(NPC_BASE.filter(n=>n.type==="seller"));
+  startBargain({
+    info:`你选中了 <b class='highlight'>${selected.length}</b> 对核桃，与 ${seller.name} 砍价。`,
+    basePrice: totalBase,
+    minPct: -60,
+    maxPct: 60,
+    npcName: seller.name,
+    npcHonesty: seller.honesty,
+    npcBias: seller.bias,
+    mySide:"buy",
+    onResult:(r)=>{
+      if(r.deal){
+        const finalPrice = applyBuyPrice(r.price);
+        if(G.coin < finalPrice){
+          toast("金币不足，无法进货！");
+          renderAll();
+          return;
+        }
+        // 检查背包容量
+        if(G.bag.length + selected.length > G.bagCap){
+          toast(`背包空间不足！当前 ${G.bag.length}/${G.bagCap}，需 ${selected.length} 格。`);
+          renderAll();
+          return;
+        }
+        G.coin -= finalPrice;
+        // 成交，计入进货次数
+        G.buyCount++;
+        selected.forEach(w=>{
+          w.price = w.basePrice;
+          G.bag.push(w);
+          // 从市场移除
+          const idx = G.market.slots.indexOf(w);
+          if(idx>=0) G.market.slots.splice(idx,1);
+          G.market.frozen.delete(w.id);
+          marketSelected.delete(w.id);
+        });
+        const priceNote = finalPrice !== r.price ? `（实际支付 ${fmt(finalPrice)}）` : "";
+        dialogSequence([
+          {speaker:seller.name, text:`${fmt(r.price)}，成交，货你拿走。`},
+        ], ()=>{ toast(`进货成功！花费 ${fmt(finalPrice)} 金币，今日进货 ${G.buyCount}/3${priceNote}`); renderAll(); });
+      } else {
+        // 砍价谈崩：也消耗一次进货次数
+        G.buyCount++;
+        toast(`买卖没谈成，白跑一趟。今日进货 ${G.buyCount}/3`);
+        renderAll();
+      }
+    },
+    onCancel:()=>{
+      // 放弃砍价：也消耗一次进货次数
+      G.buyCount++;
+      toast(`你放弃了这单进货。今日进货 ${G.buyCount}/3`);
+      renderAll();
+    },
+  });
+}
+
+// 批发购买（通货/尾货固定价，3对起，不可指定品种标签，算1次进货）
+function wholesaleBuy(){
+  if(G.gameOver) return;
+  if(G.buyCount >= 3){
+    toast("今日进货次数已用完（3/3）");
+    return;
+  }
+  const tongCount = parseInt(document.getElementById("ws-tong").value) || 0;
+  const weiCount = parseInt(document.getElementById("ws-wei").value) || 0;
+  const total = tongCount + weiCount;
+  // 今日全局效果：批发大甩卖（无起批限制，1 对即可）
+  const minPair = (G.globalEffect && G.globalEffect.type === "noWholesaleMin") ? 1 : WHOLESALE_MIN;
+  if(total < minPair){
+    toast(minPair === 1 ? "批发至少 1 对（通货+尾货合计）" : `批发至少 ${WHOLESALE_MIN} 对（通货+尾货合计）`);
+    return;
+  }
+  // 前置校验：批发数量是否超过背包空位
+  const bagFree = G.bagCap - G.bag.length;
+  if(total > bagFree){
+    toast(`选中货物超过背包承载极限！背包剩余 ${bagFree} 个空位，你批发了 ${total} 对，请到「工具」栏目购买背包格数或减少数量。`);
+    return;
+  }
+  const cost = tongCount * WHOLESALE_PRICE.b + weiCount * WHOLESALE_PRICE.em;
+  if(G.coin < cost){
+    toast(`金币不足，批发需要 ${fmt(cost)} 金币`);
+    return;
+  }
+  G.coin -= cost;
+  G.buyCount++;
+  // 生成通货（B/C/D 随机）和尾货（E/E- 随机）
+  const tongQualityPool = ["b","c","d"];
+  const weiQualityPool = ["e","em"];
+  const got = [];
+  // 生成一枚批发核桃，确保最终价值不超过 进货价 × 13（否则重新生成替换）
+  function genWholesaleWalnut(qualityPool, buyPrice){
+    const cap = buyPrice * WHOLESALE_VALUE_MULTIPLIER;
+    let w;
+    let tries = 0;
+    do {
+      w = genWalnut({quality: pick(qualityPool)});
+      tries++;
+    } while(w.basePrice > cap && tries < WHOLESALE_REROLL_MAX);
+    // 若多次重掷仍超限，兜底把价值压到上限内（避免极端死循环）
+    if(w.basePrice > cap){
+      w.basePrice = Math.max(1, cap);
+      w.price = w.basePrice;
+    }
+    w.price = w.basePrice;
+    return w;
+  }
+  for(let i=0;i<tongCount;i++){
+    const w = genWholesaleWalnut(tongQualityPool, WHOLESALE_PRICE.b);
+    G.bag.push(w);
+    got.push(walnutText(w));
+  }
+  for(let i=0;i<weiCount;i++){
+    const w = genWholesaleWalnut(weiQualityPool, WHOLESALE_PRICE.em);
+    G.bag.push(w);
+    got.push(walnutText(w));
+  }
+  toast(`批发完成！花费 ${fmt(cost)} 金币，购入 ${tongCount} 对通货 + ${weiCount} 对尾货（今日进货 ${G.buyCount}/3）`);
+  renderAll();
+}
+
+// 渲染市场 tab
+function renderMarket(c){
+  if(G.market.slots.length===0){
+    c.innerHTML = `<div class="empty"><span class="icon">🏬</span>市场暂无货<br>刷新看看吧</div>`;
+    return;
+  }
+  const frozenCount = G.market.frozen.size;
+  const selCount = marketSelected.size;
+  // 已选对子的金币总和
+  const selectedWalnuts = G.market.slots.filter(w=>marketSelected.has(w.id));
+  const selTotal = selectedWalnuts.reduce((s,w)=>s+w.basePrice,0);
+  const cards = G.market.slots.map(w=>{
+    const q = Q_MAP[w.quality];
+    const frozen = G.market.frozen.has(w.id);
+    const selected = marketSelected.has(w.id);
+    const tagsHtml = w.tags.map(t=>{
+      const d = TAGS_DEF[t];
+      let cls = "tag";
+      if(d){ if(d.flaw) cls+=" flaw"; else if(d.good) cls+=" good"; else cls+=" special"; }
+      const tip = d ? ` data-tip="${t}"` : "";
+      return `<span class="${cls}"${tip}>${t}</span>`;
+    }).join("");
+    return `<div class="card market-card ${selected?'sel':''} ${frozen?'frozen':''}" data-mid="${w.id}">
+      <div class="name">${w.variety} <span class="q ${q.cls}">${q.name}</span>
+        ${frozen?'<span style="color:var(--blue);font-size:11px">❄冻结</span>':''}
+        ${selected?'<span style="color:var(--green);font-size:11px">✓已选</span>':''}
+      </div>
+      <div class="sub">尺寸 <b>${w.size.du}/${w.size.bian}/${w.size.gao} mm</b></div>
+      <div class="tags">${tagsHtml}</div>
+      <div class="price">💰 ${fmt(w.basePrice)}</div>
+      <div class="btn-row">
+        <button class="btn small" data-fid="${w.id}">${frozen?'解冻':'冻结('+MARKET_FREEZE_COST+'金币)'}</button>
+        <button class="btn small green" data-sid="${w.id}">${selected?'取消选择':'选择'}</button>
+      </div>
+    </div>`;
+  }).join("");
+  c.innerHTML = `
+    <div class="section-title">🏬 市场（${G.market.slots.length} 对 · 冻结 ${frozenCount} · 已选 ${selCount}）</div>
+    <div class="market-toolbar">
+      <button class="btn small gold" id="mkt-refresh">🔄 刷新（${MARKET_REFRESH_COST}金币）</button>
+      <span class="market-hint">冻结的对子刷新不会消失，刷新后解除冻结</span>
+    </div>
+    ${cards}
+    <div class="btn-row market-buy-bar">
+      <button class="btn gold" id="mkt-buy">🛒 购买选中（${selCount}对 · 共 ${fmt(selTotal)} 金币，算1次进货）</button>
+    </div>
+    <div class="section-title">📦 批发区（通货 ${WHOLESALE_PRICE.b}金币/对 · 尾货 ${WHOLESALE_PRICE.em}金币/对 · ${(G.globalEffect && G.globalEffect.type === "noWholesaleMin") ? "1对起" : WHOLESALE_MIN+"对起"}）</div>
+    <div class="wholesale-box">
+      <div class="ws-row">
+        <span>通货对子数</span>
+        <span class="ws-stepper">
+          <button class="ws-btn" data-wsdec="ws-tong">−</button>
+          <input type="number" id="ws-tong" min="0" max="99" value="0">
+          <button class="ws-btn" data-wsinc="ws-tong">+</button>
+        </span>
+      </div>
+      <div class="ws-row">
+        <span>尾货对子数</span>
+        <span class="ws-stepper">
+          <button class="ws-btn" data-wsdec="ws-wei">−</button>
+          <input type="number" id="ws-wei" min="0" max="99" value="0">
+          <button class="ws-btn" data-wsinc="ws-wei">+</button>
+        </span>
+      </div>
+      <div class="market-hint">随机通货/尾货对子，品种、词条随机，不可指定；不占上方10对随机对子数。</div>
+      <div class="btn-row">
+        <button class="btn green" id="ws-buy">📦 批发（共 0 金币，算1次进货）</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("mkt-refresh").onclick = refreshMarket;
+  document.getElementById("mkt-buy").onclick = buySelectedMarket;
+  document.getElementById("ws-buy").onclick = wholesaleBuy;
+  // 批发输入实时更新按钮显示总价
+  function updateWsBtn(){
+    const t = parseInt(document.getElementById("ws-tong").value) || 0;
+    const w = parseInt(document.getElementById("ws-wei").value) || 0;
+    const total = t * WHOLESALE_PRICE.b + w * WHOLESALE_PRICE.em;
+    document.getElementById("ws-buy").textContent = `📦 批发（${t}通货+${w}尾货 · 共 ${fmt(total)} 金币，算1次进货）`;
+  }
+  document.getElementById("ws-tong").oninput = updateWsBtn;
+  document.getElementById("ws-wei").oninput = updateWsBtn;
+  // 加减按钮
+  c.querySelectorAll("[data-wsinc],[data-wsdec]").forEach(b=>{
+    b.onclick = ()=>{
+      const id = b.dataset.wsinc || b.dataset.wsdec;
+      const delta = b.dataset.wsinc ? 1 : -1;
+      const input = document.getElementById(id);
+      let v = (parseInt(input.value) || 0) + delta;
+      v = Math.max(0, Math.min(99, v));
+      input.value = v;
+      updateWsBtn();
+    };
+  });
+  updateWsBtn();
+  // 冻结/选择按钮
+  c.querySelectorAll("[data-fid]").forEach(b=>{
+    b.onclick = ()=>{
+      const w = G.market.slots.find(x=>x.id===parseInt(b.dataset.fid));
+      if(w) toggleFreeze(w);
+    };
+  });
+  c.querySelectorAll("[data-sid]").forEach(b=>{
+    b.onclick = ()=>{
+      const w = G.market.slots.find(x=>x.id===parseInt(b.dataset.sid));
+      if(w) toggleSelect(w);
+    };
+  });
+}
+
+// ============================================================
+//  收购（NPC购买，最多3次/天）—— 玩家"卖"出核桃
+// ============================================================
+function doSell(){
+  if(G.gameOver) return;
+  const maxSell = 5 * G.day; // 收购上限 = 5 × 当前天数
+  if(G.sellCount >= maxSell){
+    toast(`今日收购次数已用完（${G.sellCount}/${maxSell}）`);
+    return;
+  }
+  if(G.shop.length===0){
+    toast("柜台上没有上架的商品，先上架吧！");
+    return;
+  }
+  // 开摊：首次点击进入营业状态（前三天开摊后仍可上架）
+  if(!G.opened){
+    G.opened = true;
+    toast(G.day <= 3 ? "开摊营业！（前三天仍可随时上架货物）" : "开摊营业！当天不能再上架货物。");
+  }
+  // 随机NPC
+  const buyer = pick(NPC_BASE.filter(n=>n.type==="buyer"));
+  // 看货逻辑：随机挑一个"我已有的品种"的随机品质
+  const myVarieties = [...new Set(G.shop.map(w=>w.variety))];
+  const targetVariety = pick(myVarieties);
+  const targetQuality = pickQuality();
+  const qName = Q_MAP[targetQuality].name;
+  // 找该品种该品质的上架核桃
+  let exact = G.shop.find(w=>w.variety===targetVariety && w.quality===targetQuality);
+  // 找该品种劣于该品质的（用于谎称）
+  let worse = G.shop.filter(w=>w.variety===targetVariety && qualityRank(w.quality) < qualityRank(targetQuality));
+  // 找该品种优于该品质的（用于推荐更高品质）
+  let better = G.shop.filter(w=>w.variety===targetVariety && qualityRank(w.quality) > qualityRank(targetQuality));
+  // 按品质从高到低排序（推荐最高品质的）
+  better.sort((a,b)=>qualityRank(b.quality)-qualityRank(a.quality));
+
+  dialogSequence([
+    {speaker:buyer.name, text:`老板，我看看你这儿的 <b class='highlight'>${targetVariety}</b>，来对 <b class='highlight'>${qName}</b> 的。`},
+  ], ()=>{
+    if(exact){
+      // 有真货：直接递
+      doHandover(buyer, exact, null);
+    } else if(better.length>0){
+      // 有更高品质：询问客人是否要更高品质
+      const bestChoice = better[0];
+      const bestQName = Q_MAP[bestChoice.quality].name;
+      // 客人 30%~80% 概率接受更高品质
+      const acceptRate = rndF(0.3, 0.8);
+      const accepted = Math.random() < acceptRate;
+      if(accepted){
+        doHandover(buyer, bestChoice, null);
+      } else {
+        // 客人不接受更高品质，回到原有逻辑：谎称或没有
+        toast(`客人转头就走了...`);
+        if(worse.length>0){
+          const fakeChoice = worse[0];
+          const detectChance = lieDetectChance(buyer.honesty);
+          const successChance = Math.round((1 - detectChance) * 100);
+          showDialog("我", `要 <b class='highlight'>谎称</b> ${fakeChoice.variety} 的这对${Q_MAP[fakeChoice.quality].name}是 ${qName} 递过去吗？<br>· 谎称成功概率 <b style='color:var(--green)'>${successChance}%</b>（识破 ${Math.round(detectChance*100)}%），识破则信誉 -${REPUTATION_LIE_COST}。`, [
+            {label:`谎称递过去（${successChance}%成功）`, cls:"danger", cb:()=>doHandover(buyer, fakeChoice, targetQuality)},
+            {label:"老实说没有", cls:"", cb:()=>{ toast("你摇摇头说没有，生意黄了。"); renderAll(); }},
+          ]);
+        } else {
+          toast(`那不好意思，${qName} 的实在没有`);
+          renderAll();
+        }
+      }
+    } else if(worse.length>0){
+      // 没有真货也没有更高品质，但可以谎称
+      const fakeChoice = worse[0];
+      const detectChance = lieDetectChance(buyer.honesty);
+      const successChance = Math.round((1 - detectChance) * 100);
+      showDialog("我", `要 <b class='highlight'>谎称</b> ${fakeChoice.variety} 的这对${Q_MAP[fakeChoice.quality].name}是 ${qName} 递过去吗？<br>· 谎称成功概率 <b style='color:var(--green)'>${successChance}%</b>（识破 ${Math.round(detectChance*100)}%），识破则信誉 -${REPUTATION_LIE_COST}。`, [
+        {label:`谎称递过去（${successChance}%成功）`, cls:"danger", cb:()=>doHandover(buyer, fakeChoice, targetQuality)},
+        {label:"老实说没有", cls:"", cb:()=>{ toast("你摇摇头说没有，生意黄了。"); renderAll(); }},
+      ]);
+    } else {
+      toast(`不好意思，这品种我这儿没有 ${qName} 的`);
+      renderAll();
+    }
+  });
+}
+
+// 递核桃给NPC
+function doHandover(buyer, walnut, claimedQuality){
+  const realQ = walnut.quality;
+  const claimedQ = claimedQuality || realQ;
+  // 重新标注价值（谎称时）
+  const qName = Q_MAP[claimedQ].name;
+  let isLie = claimedQ !== realQ;
+  let lyingDetected = false;
+  if(isLie){
+    // 谎称：重新标注价值（按谎称品质重算价格）
+    const v = VARIETIES.find(vv=>vv.name===walnut.variety);
+    walnut.fakePrice = calcPrice(v, Q_MAP[claimedQ], walnut.tags, walnut.size);
+    walnut.price = walnut.fakePrice;
+    // 识别概率（基础 + 信誉惩罚）
+    lyingDetected = Math.random() < lieDetectChance(buyer.honesty);
+    if(lyingDetected){
+      dialogSequence([
+        {speaker:buyer.name, text:`（凑近一看，眉头一皱）你这……这纹路、这尺寸，是 <b class='red'>${qName}</b>？蒙谁呢？这明明是 ${Q_MAP[realQ].name}！糊弄人是吧，走了！`},
+      ], ()=>{
+        // 恢复原价
+        walnut.price = walnut.basePrice;
+        delete walnut.fakePrice;
+        // 谎称失败：信誉 -20，信誉越低越容易再被识破
+        G.reputation = Math.max(0, G.reputation - REPUTATION_LIE_COST);
+        if(G.reputation <= 0){
+          // 信誉归0：游戏失败
+          gameLose(`你的信誉彻底败光，成了这条街出了名的骗子。再没人愿意跟你做生意，你的核桃摊也开不下去了。`);
+          return;
+        }
+        toast(`被识破了！信誉 -${REPUTATION_LIE_COST}（当前 ${G.reputation}），此后更容易被识破。`);
+        renderAll();
+      });
+      return;
+    }
+  }
+  // 进入砍价（出售：我卖，NPC买；谎称时只能按基准价或抬价，非谎称可降价提高成交率，上限10倍）
+  const salePrice = walnut.price;
+  // 谎称的品质差距（真实品质与谎称品质之间的等级差），差距越大砍价成交越难
+  const lieGap = isLie ? qualityRank(claimedQ) - qualityRank(realQ) : 0;
+  startBargain({
+    info:`${buyer.name} 看着这对 <b class='highlight'>${walnut.variety}</b>${isLie?"（你谎称为 "+qName+"）":""}。`,
+    basePrice: salePrice,
+    lieGap,       // 谎称品质差距（非谎称为 0）
+    minPct: isLie ? 0 : -80, // 谎称时不能降价（最低基准价）；非谎称允许降价到 2 折
+    maxPct: 900, // 上限 10x（+900%）
+    npcName: buyer.name,
+    npcHonesty: buyer.honesty,
+    npcBias: buyer.bias,
+    mySide:"sell",
+    onResult:(r)=>{
+      if(r.deal){
+        G.sellCount++; // 成交才计入收购次数
+        const finalPrice = applySellPrice(r.price);
+        G.coin += finalPrice;
+        removeFromShop(walnut);
+        const boostNote = finalPrice !== r.price ? `（实际进账 ${fmt(finalPrice)}）` : "";
+        dialogSequence([
+          {speaker:buyer.name, text:`${fmt(r.price)}？成，就这个价，我拿走了。`},
+        ], ()=>{ toast(`成交！卖出 ${walnut.variety}，进账 ${fmt(finalPrice)} 金币${boostNote}`); renderAll(); });
+      } else {
+        // 砍价未成交：若为谎称，恢复真实价格
+        if(isLie){
+          walnut.price = walnut.basePrice;
+          delete walnut.fakePrice;
+        }
+        toast("买卖没谈成，核桃还在柜台上");
+        renderAll();
+      }
+    },
+    onCancel:()=>{
+      // 放弃砍价：若为谎称，恢复真实价格
+      if(isLie){
+        walnut.price = walnut.basePrice;
+        delete walnut.fakePrice;
+      }
+      toast("你放弃了这单生意");
+      renderAll();
+    },
+  });
+}
+
+function removeFromShop(w){
+  const si = G.shop.indexOf(w);
+  if(si>=0) G.shop.splice(si,1);
+}
+
+// ============================================================
+//  上架 / 下架（柜台与背包数据分离）
+// ============================================================
+// 是否允许上架：前三天（day<=3）不受开摊锁定限制，可随时上架；第四天起开摊后当天不能再上架
+function canListNow(){
+  if(G.day <= 3) return true;
+  return !G.opened;
+}
+
+function listItem(w){
+  if(!canListNow()){
+    toast("已经开摊营业，当天不能再上架货物。");
+    return;
+  }
+  if(G.shop.includes(w)) return;
+  // 检查柜台容量
+  if(G.shop.length >= G.shopCap){
+    toast(`柜台已满（${G.shop.length}/${G.shopCap}），请先下架或到工具处扩展格数。`);
+    return;
+  }
+  // 从背包移除
+  const bi = G.bag.indexOf(w);
+  if(bi>=0) G.bag.splice(bi,1);
+  G.shop.push(w);
+  toast(`已上架：${walnutText(w)}`);
+  renderAll();
+}
+function unlistItem(w){
+  const i = G.shop.indexOf(w);
+  if(i>=0){
+    G.shop.splice(i,1);
+    G.bag.push(w); // 回到背包
+    toast("已下架，退回背包");
+  }
+  renderAll();
+}
+
+// 一键清货：以市场价 50% 的价格清空柜台所有商品，并恢复信誉，同时占满当日收购次数
+function clearShop(){
+  if(G.shop.length===0){
+    toast("柜台里没有商品可清。");
+    return;
+  }
+  const maxSell = 5 * G.day; // 收购上限 = 5 × 当前天数
+  // 当日收购次数已占满时无法清货
+  if(G.sellCount >= maxSell){
+    toast(`今日收购次数已用完（${G.sellCount}/${maxSell}），无法清货。`);
+    return;
+  }
+  // 清货总收益 = 每个核桃按基准价 50% 卖出
+  const total = G.shop.reduce((sum,w)=>sum + Math.max(1, Math.round(w.basePrice * 0.5)), 0);
+  showDialog("我", `确定要 <b class='red'>清空柜台</b> 全部 ${G.shop.length} 对核桃吗？<br>将以 <b class='highlight'>市场价 50%</b> 的价格贱卖清货，共获得 <b class='highlight'>${fmt(total)}</b> 金币。<br>清货后今日收购次数将<b style='color:var(--red)'>用尽</b>（${G.sellCount} → ${maxSell} 次），当天无法再收购。<br>清货还能帮你挽回名声：<b style='color:var(--green)'>70%</b> 概率恢复全部信誉，否则也必恢复部分信誉。<br><span style='color:var(--red)'>此操作不可撤销！</span>`, [
+    {label:"确认清货", cls:"danger", cb:()=>{
+      const earn = G.shop.reduce((sum,w)=>sum + Math.max(1, Math.round(w.basePrice * 0.5)), 0);
+      G.coin += earn;
+      const count = G.shop.length;
+      G.shop = [];
+      // 占满当日收购次数
+      G.sellCount = maxSell;
+      // 信誉恢复：70% 概率恢复全部信誉，否则必恢复部分信誉（+30）
+      let repMsg;
+      if(Math.random() < 0.7){
+        G.reputation = REPUTATION_DEFAULT;
+        repMsg = `名声大振，信誉恢复至 ${G.reputation}！`;
+      } else {
+        const before = G.reputation;
+        G.reputation = Math.min(REPUTATION_DEFAULT, G.reputation + 30);
+        repMsg = `挽回了一些名声，信誉恢复 ${G.reputation - before} 点（当前 ${G.reputation}）`;
+      }
+      toast(`清空 ${count} 对核桃，进账 ${fmt(earn)} 金币，今日收购次数已用尽。${repMsg}`);
+      renderAll();
+    }},
+    {label:"再想想", cls:"", cb:()=>renderAll()},
+  ]);
+}
+
+// 一键上架：把背包里的核桃依次上架，直到柜台满或背包空
+function listAll(){
+  if(!canListNow()){
+    toast("已经开摊营业，当天不能再上架货物。");
+    return;
+  }
+  if(G.bag.length===0){
+    toast("背包里没有可以上架的核桃。");
+    return;
+  }
+  const freeSlots = G.shopCap - G.shop.length; // 柜台剩余空位
+  if(freeSlots <= 0){
+    toast(`柜台已满（${G.shop.length}/${G.shopCap}），请先下架或到工具处扩展格数。`);
+    return;
+  }
+  const count = Math.min(G.bag.length, freeSlots); // 实际能上架的数量
+  const toList = G.bag.splice(0, count); // 从背包头部取出
+  toList.forEach(w=>G.shop.push(w));
+  const listedCount = toList.length;
+  if(G.bag.length > 0){
+    toast(`一键上架 ${listedCount} 对核桃（柜台 ${G.shop.length}/${G.shopCap}），背包还剩 ${G.bag.length} 对因柜台已满未能上架。`);
+  } else {
+    toast(`一键上架 ${listedCount} 对核桃，背包已清空（柜台 ${G.shop.length}/${G.shopCap}）。`);
+  }
+  renderAll();
+}
+
+// ============================================================
+//  整修（将可修瑕疵改为微修/大修）
+//  需要基础整修工具有耐久，或选择送市场维修
+// ============================================================
+function repairItem(w){
+  // 找可修的瑕疵词条（排除"修"本身）
+  const repairable = w.tags.filter(t=>TAGS_DEF[t] && TAGS_DEF[t].repairable===true);
+  if(repairable.length===0){
+    toast("这核桃没有可整修的瑕疵。");
+    return;
+  }
+  const flaw = repairable[0];
+  // 询问整修方式：自己修（消耗基础整修工具耐久）或送市场维修（付费）
+  showDialog("我", `要整修 <b class='highlight'>${flaw}</b> 吗？<br>· 自己动手：消耗基础整修工具耐久（剩 ${G.tools.wireBrush.dur}）<br>· 送市场维修：按品质收费，成功率高`, [
+    {label:"自己动手整修", cls:"gold", cb:()=>repairDIY(w, flaw)},
+    {label:"送市场维修", cls:"green", cb:()=>repairMarket(w, flaw)},
+    {label:"算了", cls:"", cb:()=>renderAll()},
+  ]);
+}
+
+// 自己动手整修（消耗基础整修工具耐久，有报废风险）
+function repairDIY(w, flaw){
+  if(G.tools.wireBrush.dur <= 0){
+    toast("基础整修工具已经用废了，没法自己修。去市场买把新的吧");
+    renderAll();
+    return;
+  }
+  G.tools.wireBrush.dur -= 1;
+  if(G.tools.wireBrush.dur <= 0){
+    toast("基础整修工具磨秃了，报废");
+  }
+  const roll = Math.random();
+  let outcome;
+  if(roll < 0.45){
+    w.tags = w.tags.filter(t=>t!==flaw);
+    addTagExclusive(w, "微修");
+    outcome = "微修";
+  } else if(roll < 0.85){
+    w.tags = w.tags.filter(t=>t!==flaw);
+    addTagExclusive(w, "大修");
+    outcome = "大修";
+  } else {
+    outcome = "报废";
+  }
+  if(outcome==="报废"){
+    removeFromShop(w);
+    const bi = G.bag.indexOf(w);
+    if(bi>=0) G.bag.splice(bi,1);
+    toast(`修 ${flaw} 的时候手一抖，这核桃彻底废了……报废`);
+    renderAll();
+  } else {
+    const updown = outcome==="微修" ? "升值" : "贬值";
+    toast(`把 ${flaw} 整修成了 ${outcome}，${updown}。现价 ${fmt(w.basePrice)} 金币`);
+    renderAll();
+  }
+}
+
+// 送市场维修（付费，按品质递增，成功率较高）
+function repairMarket(w, flaw){
+  const qRank = qualityRank(w.quality);
+  const fee = 50 + qRank * 50; // 品质越高收费越贵
+  if(G.coin < fee){
+    toast(`维修费要 ${fmt(fee)} 金币，你钱不够`);
+    return;
+  }
+  showDialog("我", `送市场维修 <b class='highlight'>${flaw}</b>，费用 <b class='highlight'>${fmt(fee)}</b> 金币（${Q_MAP[w.quality].name}）。确定吗？`, [
+    {label:`支付 ${fmt(fee)} 维修`, cls:"gold", cb:()=>{
+      G.coin -= fee;
+      const roll = Math.random();
+      let outcome;
+      if(roll < 0.7){
+        w.tags = w.tags.filter(t=>t!==flaw);
+        addTagExclusive(w, "微修");
+        outcome = "微修";
+      } else if(roll < 0.95){
+        w.tags = w.tags.filter(t=>t!==flaw);
+        addTagExclusive(w, "大修");
+        outcome = "大修";
+      } else {
+        outcome = "报废";
+      }
+      if(outcome==="报废"){
+        removeFromShop(w);
+        const bi = G.bag.indexOf(w);
+        if(bi>=0) G.bag.splice(bi,1);
+        dialogSequence([
+          {speaker:"维修师傅", text:`唉，这核桃底子太差，修废了。钱不退。`},
+        ], ()=>{ renderAll(); });
+      } else {
+        const updown = outcome==="微修" ? "<span class='green'>升值</span>" : "<span class='red'>贬值</span>";
+        dialogSequence([
+          {speaker:"维修师傅", text:`修好了，${flaw} 整成 ${outcome}，${updown}。现价 <b class='highlight'>${fmt(w.basePrice)}</b> 金币。`},
+        ], ()=>{ renderAll(); });
+      }
+    }},
+    {label:"算了", cls:"", cb:()=>renderAll()},
+  ]);
+}
+
+// ============================================================
+//  锻造（随机替换一个标签，费用按品质上升，成功率按品质下降）
+// ============================================================
+function forgeCost(qKey){
+  return FORGE_BASE_COST + qualityRank(qKey) * FORGE_COST_STEP;
+}
+function forgeRate(qKey){
+  let rate = clamp(FORGE_BASE_RATE - qualityRank(qKey) * FORGE_RATE_STEP, 0.15, 0.95);
+  // 今日全局效果：锻造概率 +5%
+  if(G.globalEffect && G.globalEffect.type === "forgeBoost"){
+    rate = clamp(rate + G.globalEffect.value, 0.15, 0.95);
+  }
+  return rate;
+}
+
+function forgeItem(w){
+  if(w.tags.length === 0){
+    toast("这核桃没有任何标签，无法锻造。");
+    return;
+  }
+  const q = Q_MAP[w.quality];
+  const cost = forgeCost(w.quality);
+  const rate = forgeRate(w.quality);
+  const ratePct = Math.round(rate*100);
+  if(G.coin < cost){
+    toast(`锻造 ${walnutText(w)} 需要 ${fmt(cost)} 金币，你钱不够`);
+    return;
+  }
+  // 可选择替换的标签列表
+  const optList = w.tags.map(t=>{
+    const d = TAGS_DEF[t];
+    const pctTxt = d ? (d.pct>=0 ? `+${d.pct}%` : `${d.pct}%`) : "";
+    return `<button class="btn small" data-forgetag="${t}">${t}${pctTxt?"（"+pctTxt+"）":""}</button>`;
+  }).join("");
+  showDialog("我", `对 <b class='highlight'>${walnutText(w)}</b> 进行锻造。<br>· 锻造费用 <b class='highlight'>${fmt(cost)}</b> 金币<br>· 成功概率 <b style='color:var(--gold)'>${ratePct}%</b><br>· 选择要替换的标签，成功后该标签会被随机新标签取代：<br><div class="btn-row" style="margin-top:6px">${optList}</div>`, [
+    {label:"算了", cls:"", cb:()=>renderAll()},
+  ]);
+  // 绑定标签选择
+  document.querySelectorAll("[data-forgetag]").forEach(b=>{
+    b.onclick = ()=>{
+      const tag = b.dataset.forgetag;
+      doForge(w, tag, cost, rate);
+    };
+  });
+}
+
+function doForge(w, tag, cost, rate){
+  G.coin -= cost;
+  const success = Math.random() < rate;
+  if(!success){
+    dialogSequence([
+      {speaker:"锻造师傅", text:`锻到一半，炉子一响，这核桃……炸纹了，废了。钱不退。`},
+    ], ()=>{ renderAll(); });
+    // 失败：报废该核桃
+    removeFromShop(w);
+    const bi = G.bag.indexOf(w);
+    if(bi>=0) G.bag.splice(bi,1);
+    return;
+  }
+  // 成功：移除被替换标签，随机生成一个新标签
+  const oldTags = w.tags.filter(t=>t!==tag);
+  // 从所有标签中随机挑一个能合法加入的新标签（避开与现有标签互斥）
+  const allTags = Object.keys(TAGS_DEF);
+  const candidates = allTags.filter(t=>{
+    if(t===tag) return true; // 允许重新生成同一个
+    if(oldTags.includes(t)) return false;
+    return canAdd(new Set(oldTags), t);
+  });
+  const newTag = candidates.length>0 ? pick(candidates) : tag;
+  w.tags = oldTags;
+  addTagExclusive(w, newTag); // 内部已重新计算价格
+  dialogSequence([
+    {speaker:"锻造师傅", text:`成了！把 <b class='highlight'>${tag}</b> 换成了 <b class='highlight'>${newTag}</b>，品相焕然一新。`},
+  ], ()=>{ toast(`现价 ${fmt(w.basePrice)} 金币`); renderAll(); });
+}
+
+// ============================================================
+//  人工打底（白茬 -> 普通打底 或 精打底）
+//  普通打底消耗基础打底工具耐久；有电动喷砂工具则直接精打底
+// ============================================================
+function daDiItem(w){
+  if(!w.tags.includes("白茬")){
+    toast("只有白茬核桃可以打底。");
+    return;
+  }
+  // 如果有电动喷砂打底工具，可直接精打底
+  const hasBlaster = G.tools.sandBlaster.owned;
+  if(hasBlaster){
+    showDialog("我", `你有 <b class='highlight'>电动喷砂打底工具</b>，打底直接出 <b class='highlight'>精打底</b>。选择打底方式：`, [
+      {label:"喷砂精打底（不耗耐久）", cls:"green", cb:()=>{
+        w.tags = w.tags.filter(t=>t!=="白茬");
+        addTagExclusive(w, "精打底");
+        toast(`喷砂打底完成，成了精打底，价值提升到 ${fmt(w.basePrice)} 金币`);
+        renderAll();
+      }},
+      {label:"手工普通打底（耗基础打底工具）", cls:"gold", cb:()=>daDiManual(w)},
+      {label:"算了", cls:"", cb:()=>renderAll()},
+    ]);
+  } else {
+    daDiManual(w);
+  }
+}
+
+function daDiManual(w){
+  if(G.tools.nanoBrush.dur <= 0){
+    toast("基础打底工具已经用废了，没法打底。去市场买把新的吧");
+    renderAll();
+    return;
+  }
+  G.tools.nanoBrush.dur -= 10; // 打底每次消耗 10 耐久
+  if(G.tools.nanoBrush.dur <= 0){
+    G.tools.nanoBrush.dur = 0;
+    toast("基础打底工具磨秃了，报废");
+  }
+  w.tags = w.tags.filter(t=>t!=="白茬");
+  addTagExclusive(w, DA_DI);
+  toast(`拿起基础打底工具，给这对白茬上了个底，成了普通打底，价值提升到 ${fmt(w.basePrice)} 金币`);
+  renderAll();
+}
+
+// ============================================================
+//  渲染
+// ============================================================
+function updateTopbar(){
+  document.getElementById("t-day").textContent = G.day;
+  document.getElementById("t-coin").textContent = fmt(G.coin);
+  document.getElementById("t-rent").textContent = fmt(G.rent);
+  document.getElementById("t-buy").textContent = G.buyCount;
+  document.getElementById("t-sell").textContent = G.sellCount;
+  // 收购上限 = 5 × 当天数，动态显示
+  const sellMaxEl = document.getElementById("t-sellmax");
+  if(sellMaxEl) sellMaxEl.textContent = 5 * G.day;
+  const rep = document.getElementById("t-rep");
+  rep.textContent = G.reputation;
+  // 信誉低时变色提示
+  rep.style.color = G.reputation >= 60 ? "var(--gold)" : G.reputation >= 30 ? "#ffa94d" : "#ff4d4d";
+  // 开摊按钮文字：未开摊显示「开摊」，开摊后显示「招揽客人」
+  const sellBtn = document.getElementById("ab-sell");
+  if(sellBtn) sellBtn.textContent = G.opened ? "🎏 招揽客人" : "🏮 开摊";
+  // 今日全局效果显示（顶栏标签）
+  const effEl = document.getElementById("t-effect");
+  if(effEl){
+    if(G.globalEffect){
+      effEl.style.display = "";
+      effEl.innerHTML = `${G.globalEffect.icon} ${G.globalEffect.name}`;
+      effEl.title = G.globalEffect.desc;
+    } else {
+      effEl.style.display = "none";
+    }
+  }
+  // 主面板全局效果横幅（整局唯一效果，持久显示）
+  const banner = document.getElementById("effect-banner");
+  if(banner){
+    if(G.globalEffect){
+      banner.style.display = "";
+      banner.innerHTML = `<b>${G.globalEffect.icon} 全局效果 · ${G.globalEffect.name}</b>　${G.globalEffect.desc}`;
+    } else {
+      banner.style.display = "none";
+    }
+  }
+}
+
+let currentTab = "bag";
+function renderAll(){
+  updateTopbar();
+  renderTab();
+}
+
+function renderTab(){
+  const c = document.getElementById("tab-content");
+  const tabs = document.querySelectorAll(".tab");
+  tabs.forEach(t=>t.classList.toggle("on", t.dataset.tab===currentTab));
+  if(currentTab==="bag") renderBag(c);
+  else if(currentTab==="shop") renderShop(c);
+  else if(currentTab==="market") renderMarket(c);
+  else if(currentTab==="tool") renderTool(c);
+  else if(currentTab==="help") showHelp();
+}
+
+// 核桃卡片 HTML
+function walnutCard(w, opts={}){
+  const q = Q_MAP[w.quality];
+  const qName = q.name;
+  const tagsHtml = w.tags.map(t=>{
+    const d = TAGS_DEF[t];
+    let cls = "tag";
+    if(d){
+      if(d.flaw) cls += " flaw";
+      else if(d.good) cls += " good";
+      else cls += " special";
+    }
+    const tip = d ? ` data-tip="${t}"` : "";
+    return `<span class="${cls}"${tip}>${t}</span>`;
+  }).join("");
+  const sizeTxt = `${w.size.du}/${w.size.bian}/${w.size.gao} mm`;
+  const fakeMark = w.fakePrice ? `<span style='color:var(--red);font-size:11px'>[谎称]</span>` : "";
+  const priceTxt = `<span class="price">💰 ${fmt(w.price)}</span> ${fakeMark}`;
+  let actions = "";
+  if(opts.mode==="bag"){
+    // 打底按钮：仅当是白茬且拥有可用打底工具（基础打底工具有耐久 或 拥有喷砂工具）时显示
+    const hasDaDiTool = G.tools.nanoBrush.dur > 0 || G.tools.sandBlaster.owned;
+    const dadiBtn = (w.tags.includes("白茬") && hasDaDiTool)
+      ? `<button class="btn small" data-act="dadi" data-id="${w.id}">打底</button>`
+      : "";
+    const repairBtn = w.tags.some(t=>TAGS_DEF[t] && TAGS_DEF[t].repairable===true)
+      ? `<button class="btn small" data-act="repair" data-id="${w.id}">整修</button>`
+      : "";
+    const forgeBtn = w.tags.length>0
+      ? `<button class="btn small gold" data-act="forge" data-id="${w.id}">锻造</button>`
+      : "";
+    actions = `<div class="btn-row">
+      <button class="btn small green" data-act="list" data-id="${w.id}">上架</button>
+      ${repairBtn}
+      ${dadiBtn}
+      ${forgeBtn}
+    </div>`;
+  } else if(opts.mode==="shop"){
+    actions = `<div class="btn-row">
+      <button class="btn small danger" data-act="unlist" data-id="${w.id}">下架</button>
+    </div>`;
+  }
+  return `<div class="card" data-id="${w.id}">
+    <div class="name">${w.variety} <span class="q ${q.cls}">${qName}</span></div>
+    <div class="sub">尺寸 <b>${sizeTxt}</b></div>
+    <div class="tags">${tagsHtml}</div>
+    ${priceTxt}
+    ${actions}
+  </div>`;
+}
+
+function renderBag(c){
+  if(G.bag.length===0){
+    c.innerHTML = `<div class="empty"><span class="icon">🎒</span>背包空空如也（0/${G.bagCap} 格）<br>去市场进货吧</div>`;
+    return;
+  }
+  const listAllBtn = canListNow()
+    ? `<button class="btn small green" id="list-all">📤 一键上架</button>`
+    : "";
+  c.innerHTML = `<div class="section-title" style="display:flex;justify-content:space-between;align-items:center;">🎒 背包（${G.bag.length}/${G.bagCap} 格）${listAllBtn}</div>` +
+    G.bag.map(w=>walnutCard(w,{mode:"bag"})).join("");
+  const la = document.getElementById("list-all");
+  if(la) la.onclick = listAll;
+}
+
+function renderShop(c){
+  if(G.shop.length===0){
+    c.innerHTML = `<div class="empty"><span class="icon">🏪</span>柜台还没上架商品（0/${G.shopCap} 格）<br>从背包上架一些吧</div>`;
+    return;
+  }
+  c.innerHTML = `<div class="section-title">🏪 柜台（${G.shop.length}/${G.shopCap} 格）<button class="btn small danger" id="clear-shop">🗑️ 一键清货</button></div>` +
+    G.shop.map(w=>walnutCard(w,{mode:"shop"})).join("");
+  document.getElementById("clear-shop").onclick = clearShop;
+}
+
+function renderTool(c){
+  const wb = G.tools.wireBrush;
+  const nb = G.tools.nanoBrush;
+  const sb = G.tools.sandBlaster;
+  const durBar = (t)=>{
+    if(t.maxDur < 0) return `<span style='color:var(--text-dim)'>不消耗</span>`;
+    const pct = Math.max(0, t.dur/t.maxDur*100);
+    const color = pct>50 ? "var(--green)" : pct>20 ? "var(--gold)" : "var(--red)";
+    return `<span>耐久 <b style='color:${color}'>${t.dur}/${t.maxDur}</b>（${pct.toFixed(0)}%）</span>`;
+  };
+  c.innerHTML = `
+    <div class="section-title">🛠️ 我的工具</div>
+    <div class="card">
+      <div class="name">${wb.icon} ${wb.name}</div>
+      <div class="sub">${wb.desc}</div>
+      <div class="sub">${durBar(wb)}</div>
+      ${wb.dur<=0 ? `<div class="btn-row"><button class="btn small gold" id="buy-wire">去市场买（${fmt(TOOL_PRICE.wireBrush)}金币）</button></div>` : ""}
+    </div>
+    <div class="card">
+      <div class="name">${nb.icon} ${nb.name}</div>
+      <div class="sub">${nb.desc}</div>
+      <div class="sub">${durBar(nb)}</div>
+      ${nb.dur<=0 ? `<div class="btn-row"><button class="btn small gold" id="buy-nano">去市场买（${fmt(TOOL_PRICE.nanoBrush)}金币）</button></div>` : ""}
+    </div>
+    <div class="card">
+      <div class="name">${sb.icon} ${sb.name} ${sb.owned?"<span class='tag good'>已拥有</span>":""}</div>
+      <div class="sub">${sb.desc}</div>
+      ${sb.owned ? "" : `<div class="btn-row"><button class="btn small green" id="buy-blaster">购买（${fmt(TOOL_PRICE.sandBlaster)}金币）</button></div>`}
+    </div>
+    <div class="section-title">🧰 市场工具铺</div>
+    <div class="card">
+      <div class="sub">
+        基础整修工具 <b style='color:var(--gold)'>${fmt(TOOL_PRICE.wireBrush)}</b> 金币<br>
+        基础打底工具 <b style='color:var(--gold)'>${fmt(TOOL_PRICE.nanoBrush)}</b> 金币<br>
+        电动喷砂打底工具 <b style='color:var(--gold)'>${fmt(TOOL_PRICE.sandBlaster)}</b> 金币（打底直接精打底）
+      </div>
+    </div>
+    <div class="section-title">📦 格数扩展</div>
+    <div class="card">
+      <div class="sub">
+        背包 <b style='color:var(--gold)'>${G.bag.length}/${G.bagCap}</b> 格（基础 ${BAG_CAP_BASE} 格）
+      </div>
+      <div class="btn-row">
+        <button class="btn small green" id="buy-bagcap">扩展背包 +1 格（${fmt(BAG_CAP_COST)}金币）</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sub">
+        柜台 <b style='color:var(--gold)'>${G.shop.length}/${G.shopCap}</b> 格（基础 ${SHOP_CAP_BASE} 格）
+      </div>
+      <div class="btn-row">
+        <button class="btn small green" id="buy-shopcap">扩展柜台 +1 格（${fmt(SHOP_CAP_COST)}金币）</button>
+      </div>
+    </div>
+  `;
+  // 购买工具
+  const bw = document.getElementById("buy-wire");
+  if(bw) bw.onclick = ()=>buyTool("wireBrush");
+  const bn = document.getElementById("buy-nano");
+  if(bn) bn.onclick = ()=>buyTool("nanoBrush");
+  const bb = document.getElementById("buy-blaster");
+  if(bb) bb.onclick = ()=>buyTool("sandBlaster");
+  // 扩展格数
+  const bc = document.getElementById("buy-bagcap");
+  if(bc) bc.onclick = ()=>buyCap("bag");
+  const sc = document.getElementById("buy-shopcap");
+  if(sc) sc.onclick = ()=>buyCap("shop");
+}
+
+// 购买工具
+function buyTool(key){
+  const price = TOOL_PRICE[key];
+  if(G.coin < price){
+    toast(`金币不足，需要 ${fmt(price)} 金币`);
+    return;
+  }
+  if(key==="sandBlaster" && G.tools.sandBlaster.owned){
+    toast("已经拥有电动喷砂打底工具了");
+    return;
+  }
+  G.coin -= price;
+  if(key==="sandBlaster"){
+    G.tools.sandBlaster.owned = true;
+  } else {
+    G.tools[key].dur = G.tools[key].maxDur; // 恢复满耐久
+  }
+  toast(`购买成功！花费 ${fmt(price)} 金币`);
+  renderAll();
+}
+
+// 扩展背包/柜台格数
+function buyCap(type){
+  const isBag = type==="bag";
+  const cost = isBag ? BAG_CAP_COST : SHOP_CAP_COST;
+  const capName = isBag ? "背包" : "柜台";
+  if(G.coin < cost){
+    toast(`金币不足，扩展${capName}需要 ${fmt(cost)} 金币`);
+    return;
+  }
+  G.coin -= cost;
+  if(isBag){
+    G.bagCap += 1;
+  } else {
+    G.shopCap += 1;
+  }
+  toast(`扩展成功！${capName}格数 +1，花费 ${fmt(cost)} 金币`);
+  renderAll();
+}
+
+// 卡片按钮事件委托
+document.getElementById("tab-content").addEventListener("click", (e)=>{
+  const btn = e.target.closest("button[data-act]");
+  if(!btn) return;
+  const id = parseInt(btn.dataset.id);
+  const w = G.bag.find(x=>x.id===id) || G.shop.find(x=>x.id===id);
+  if(!w) return;
+  const act = btn.dataset.act;
+  if(act==="list") listItem(w);
+  else if(act==="unlist") unlistItem(w);
+  else if(act==="repair") repairItem(w);
+  else if(act==="dadi") daDiItem(w);
+  else if(act==="forge") forgeItem(w);
+});
+
+// Tab切换
+document.querySelectorAll(".tab").forEach(t=>{
+  t.onclick = ()=>{
+    if(t.dataset.tab==="help"){
+      // 玩法说明：弹窗显示，不切换 tab 内容
+      showHelp();
+      return;
+    }
+    currentTab = t.dataset.tab;
+    renderTab();
+  };
+});
+
+// 玩法说明弹窗
+function showHelp(){
+  document.getElementById("help-content").innerHTML = `
+    <div class="help-sec">🎯 目标</div>
+    <p>7天内每天交齐房租水电（第1天70金币，逐日+40递增），某天金币不足即失败，成功完成7天则通关。</p>
+    <div class="help-sec">📦 进货（市场）</div>
+    <p>每天最多3次。打开「市场」栏目，每次展示10个核桃对子（品种品质随机），可多选后点击下方「购买」按钮，每次购买算1次进货，进入砍价环节。</p>
+    <p>· 冻结：花10金币冻结某个对子，刷新时不会消失。<br>· 刷新：花20金币刷新全部对子（刷新不限次数），刷新后已冻结的对子自动解除冻结。</p>
+    <p>· 批发：市场底部可批发随机通货（20金币/对）和尾货（10金币/对），品种、词条随机不可指定，<b>3对起批</b>，不占上方10对随机对子数，每次批发算1次进货。</p>
+    <div class="help-sec">🏮 开摊（收购）</div>
+    <p>每天最多 <b>5 × 当天数</b> 次成交。点击「开摊」进入营业状态，<b>当天无法再上架货物</b>，先上架好再开摊。NPC会来看你柜台上的核桃，可砍价成交；只有<b>成交</b>才消耗收购次数，谈崩/被识破不计数。没有对应品质时可谎称劣质货充数（有被识破风险），或推荐更高品质。</p>
+    <div class="help-sec">🔧 整修 & 打底</div>
+    <p>· 整修：自己动手（消耗基础整修工具耐久）或送市场维修（费用按品质递增：E- 50金币起，每高一级+50）。瑕疵改成微修（升值）或大修（贬值，可能报废）。色差、假货、单只、差尺、高低肩、高低脚无法维修。<br>· 打底：白茬→普通打底（每次消耗基础打底工具 <b>10 耐久</b>）；拥有电动喷砂工具则直接出精打底（不耗耐久）。没有打底工具时不显示打底按钮。</p>
+    <div class="help-sec">📦 格数扩展</div>
+    <p>背包、柜台基础各 <b>3 格</b>，可在「工具」栏目扩展：背包每格 <b>50 金币</b>，柜台每格 <b>100 金币</b>。空间不足时无法进货/上架。</p>
+    <div class="help-sec">⭐ 信誉系统</div>
+    <p>信誉初始 <b>100</b>。每次谎称被识破 <b>扣 20 信誉</b>，信誉每低于 100 一点，谎称被识破的失败几率就 +1%，信誉越低越容易被识破。<b>信誉归 0 时游戏失败</b>。</p>
+    <div class="help-sec">🏷️ 品质 & 词条</div>
+    <p>品质分 S+ / S / A / B / C / D / E / E- 八档，S+ 基准价 4000 起，逐级递减至 E- 10 金币起，每档有独立价格区间（上限/下限），词条上限随品质上升。<br>词条以<b>百分比增减</b>基础价（正面 +1%~+100%，负面 -10%~-99%，最终价不会归零或为负）：如「黄尖」为 -10%（基础价 × 1 + (-10%)）。词条「全品」与瑕疵互斥；「白茬」与打底类互斥；「全家福」肚边高一致。<br>鼠标悬停在词条标签上可查看说明与增减百分比。</p>
+    <div class="help-sec">🔥 锻造</div>
+    <p>背包中的核桃可「锻造」：选择要替换的一个词条，成功后随机生成新词条。锻造费用按品质递增（E- 50金币起，每高一级+60），成功概率按品质递减（E- 95%起，每高一级-8%）。失败则核桃报废。</p>
+    <div class="help-sec">🛠️ 工具耐久</div>
+    <p>基础整修工具、基础打底工具有耐久，用完可到「工具」栏目购买补充。</p>
+  `;
+  document.getElementById("help-overlay").classList.add("show");
+}
+
+// 关闭玩法弹窗
+document.getElementById("help-close").onclick = ()=>{
+  document.getElementById("help-overlay").classList.remove("show");
+};
+// 点击弹窗外部关闭
+document.getElementById("help-overlay").addEventListener("click", (e)=>{
+  if(e.target.id==="help-overlay") document.getElementById("help-overlay").classList.remove("show");
+});
+
+// 行动栏按钮绑定
+document.getElementById("ab-stock").onclick = ()=>{
+  // 进货按钮：切换到市场栏目
+  currentTab = "market";
+  renderTab();
+};
+document.getElementById("ab-sell").onclick = doSell;
+document.getElementById("ab-endday").onclick = endDay;
+
+// ============================================================
+//  启动
+// ============================================================
+function boot(){
+  // 开场画面
+  document.getElementById("ov-title").textContent = "赛博文玩核桃摊";
+  document.getElementById("ov-title").className = "big-title";
+  document.getElementById("ov-body").innerHTML = `
+    <p style='text-align:center;font-size:14px;color:var(--text-dim)'>WALNUT MERCHANT · 七天生存经营</p>
+    <p style='margin-top:12px'>你重生了，在一条文玩老街摆了个核桃摊。</p>
+    <p>口袋里分文没有，只有一套基础整修工具、一套基础打底工具。</p>
+    <p>七天，每天都要交房租水电，而且一天比一天贵。</p>
+    <p style='color:var(--gold)'>进货 → 整修/打底 → 上架 → 砍价卖出 → 交房租</p>
+    <p style='color:var(--red)'>凑不齐房租的那天，就是生意失败。</p>
+  `;
+  document.getElementById("ov-disclaimer").textContent =
+    "免责声明：本游戏为虚构作品，纯属娱乐用途，不涉及、不指向、不指定任何现实中的商家、品牌或个人，无意侵犯任何个人或组织的合法权益。";
+  const a = document.getElementById("ov-actions");
+  a.innerHTML = "";
+  const b = document.createElement("button");
+  b.className = "btn gold";
+  b.textContent = "开始经营";
+  b.onclick = ()=>{
+    hideOverlay();
+    startDay();
+  };
+  a.appendChild(b);
+  renderAll();
+  bindTooltip();
+}
+
+// 词条悬停提示（事件委托）
+function bindTooltip(){
+  const tip = document.getElementById("tooltip");
+  document.addEventListener("mouseover", function(e){
+    const el = e.target.closest && e.target.closest("[data-tip]");
+    if(el){
+      const tagName = el.getAttribute("data-tip");
+      tip.innerHTML = tagTip(tagName);
+      tip.style.display = "block";
+      const r = el.getBoundingClientRect();
+      const game = document.getElementById("game").getBoundingClientRect();
+      let x = r.left - game.left + r.width/2;
+      let y = r.top - game.top - 6;
+      tip.style.left = "0px"; tip.style.top = "0px"; // 先归零以便测量
+      tip.style.transform = "none";
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      x -= tw/2;
+      y -= th;
+      if(x < 4) x = 4;
+      if(y < 4) y = r.top - game.top + r.height + 6;
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
+    } else {
+      tip.style.display = "none";
+    }
+  });
+  document.addEventListener("mouseout", function(e){
+    if(e.target.closest && e.target.closest("[data-tip]")){
+      tip.style.display = "none";
+    }
+  });
+}
+
+// 初始化
+boot();
+</script>
+</body>
+</html>
+
   --bg:#1a1410;
   --panel:#2a2018;
   --panel2:#332619;
